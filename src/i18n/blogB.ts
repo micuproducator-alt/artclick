@@ -96,13 +96,13 @@ export const ARTICLES_B: Article[] = [
 
   {
     slug: 'cum-apari-in-chatgpt-si-ai-overviews-2026',
-    title: 'Cum apare afacerea ta în ChatGPT și în AI Overviews (2026)',
+    title: 'Cum apare afacerea ta în ChatGPT, Claude și AI Overviews (2026)',
     description: 'Ce poți face în 2026 ca afacerea ta să fie recomandată de ChatGPT, Gemini și rezumatele AI din Google: conținut, date despre firmă, recenzii.',
-    h1: 'Cum apare afacerea ta în ChatGPT și în rezumatele AI din Google în 2026',
+    h1: 'Cum apare afacerea ta în ChatGPT, Claude și în rezumatele AI din Google în 2026',
     category: 'SEO și AI',
     published: '2026-12-23',
     modified: '2026-12-23',
-    readMin: 7,
+    readMin: 9,
     intro: 'Tot mai mulți oameni întreabă un asistent AI „ce firmă de renovări îmi recomanzi în Cluj?” în loc să caute pe Google. Nu există un truc special pentru a apărea acolo. Există însă câteva lucruri clare pe care asistenții AI și Google le folosesc ca să aleagă pe cine recomandă.',
     sections: [
       {
@@ -140,10 +140,23 @@ export const ARTICLES_B: Article[] = [
         ],
       },
       {
+        h2: 'De unde iau informațiile ChatGPT și Claude',
+        blocks: [
+          { p: 'Când caută pe internet, asistenții AI nu aleg firmele la întâmplare. Citesc site-uri, profiluri și recenzii, apoi rezumă ce au găsit.' },
+          { ul: [
+            '<strong>Site-ul firmei e sursa principală.</strong> Un studiu BrightLocal pe 200.000 de căutări locale în AI a găsit că 93% din domeniile citate erau site-uri de firme.',
+            '<strong>Profilul Google Business</strong> a fost sursa pentru 28,5% din citările AI despre firme locale, într-un studiu pe 1.365 de locații.',
+            '<strong>ChatGPT</strong> a folosit mult indexul Bing, iar din 2026 are și un index propriu, plus alte surse, între care Google. Merită să fii prezent în ambele: Google Search Console și Bing Webmaster Tools, Google Business Profile și Bing Places.',
+            '<strong>Claude, Gemini și Perplexity</strong> caută și ei pe web când răspund la întrebări despre firme, deci aceleași surse contează și pentru ei.',
+          ] },
+          { note: '<strong>Ce faci concret în această săptămână:</strong> adaugi site-ul în Bing Webmaster Tools (îl poți importa din Google Search Console), completezi profilul Google Business și Bing Places cu aceleași date și ceri primele 5 recenzii de la clienți mulțumiți.' },
+        ],
+      },
+      {
         h2: 'Ce poți ignora',
         blocks: [
           { ul: [
-            'Fișiere sau etichete „speciale pentru AI” promise ca soluție magică.',
+            'Fișierul <em>llms.txt</em> promis ca soluție magică: studiile din 2026 arată că roboții AI aproape nu-l citesc, iar Google spune că nu-l folosește pentru AI Overviews.',
             'Texte scrise pentru roboți, pline de cuvinte cheie.',
             'Mii de articole generate automat. Google le tratează ca spam dacă nu aduc valoare.',
           ] },
@@ -160,6 +173,10 @@ export const ARTICLES_B: Article[] = [
       { label: 'Search Engine Land: studiul Seer despre CTR și AI Overviews (2026)', url: 'https://searchengineland.com/google-ai-overviews-ctr-recovery-study-475566' },
       { label: 'Ahrefs: AI Overviews reduc click-urile cu 58% (2026)', url: 'https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/' },
       { label: 'Whitespark: Local Search Ranking Factors 2026', url: 'https://whitespark.ca/local-search-ranking-factors/' },
+      { label: 'BrightLocal: ce arată 200.000 de căutări locale în AI (2026)', url: 'https://www.brightlocal.com/research/local-ai-visibility-study/' },
+      { label: 'BrightLocal: directoarele citate de AI pentru firme locale', url: 'https://www.brightlocal.com/resources/ai-directory-sources/' },
+      { label: 'Peec: de unde vin rezultatele de căutare ale ChatGPT (2026)', url: 'https://docs.peec.ai/research/chatgpt-search-result-providers' },
+      { label: 'Optimizely: funcționează llms.txt? (2026)', url: 'https://www.optimizely.com/field-notes/articles/does-llms-txt-work/' },
     ],
     related: ['seo-pentru-imm-uri-romania', 'google-business-profile-ghid-2026'],
   },
