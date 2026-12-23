@@ -33,12 +33,6 @@ export interface WhyCard {
   p: string;
 }
 
-export interface PosRow {
-  key: string;
-  val: string;
-  highlight?: boolean;
-}
-
 export interface ProofItem {
   num: string;
   unit: string;
@@ -57,20 +51,6 @@ export interface WorkCard {
   image?: string;
   url?: string;
   badge?: string;
-}
-
-export interface CmpRow {
-  criteria: string;
-  agency: string;
-  freelancer: string;
-  Artcllick: string;
-}
-
-export interface ModalOpts {
-  contact: boolean;
-  services: boolean;
-  process: boolean;
-  projects: boolean;
 }
 
 export type Lang = "en" | "ro";
@@ -144,17 +124,9 @@ export interface I18nData {
   hero_p: string;
   cta_start: string;
   cta_projects: string;
-  stat_label: string;
-  stat_delta: string;
   for_who: string[];
   proof_items: ProofItem[];
   urgency: string;
-  lang_toggle: string;
-  // positioning
-  pos_tag: string;
-  pos_h2: string;
-  pos_sub: string;
-  pos_rows: PosRow[];
   // services
   tag_services: string;
   svc_bento_h2: string;
@@ -165,24 +137,7 @@ export interface I18nData {
   why_h2: string;
   why_p: string;
   why_cards: WhyCard[];
-  // compare
-  cmp_tag: string;
-  cmp_h2: string;
-  cmp_p: string;
-  cmp_headers: string[];
-  cmp_rows: string[][];
-  // manifesto
-  mani_tag: string;
-  mani_quote: string;
-  mani_p1: string;
-  mani_p2: string;
-  mani_p3: string;
-  mani_p4: string;
-  mani_founder: string;
-  mani_role: string;
   // projects
-  tag_projects: string;
-  h2_projects: string;
   work_tag: string;
   work_h2: string;
   work_counter: string;
@@ -202,7 +157,6 @@ export interface I18nData {
   footer_tagline: string;
   footer_contact_title: string;
   footer_links_title: string;
-  footer_links: { label: string; tab: string }[];
   footer_social_title: string;
   footer_available: string;
   footer_legal: string;
@@ -214,26 +168,13 @@ export interface I18nData {
   modal_name: string;
   modal_name_ph: string;
   modal_email_ph: string;
-  modal_type: string;
-  modal_opts: string[];
   modal_msg: string;
   modal_msg_ph: string;
   modal_submit: string;
-  modal_note: string;
   modal_ok_h3: string;
   modal_ok_p: string;
   quote_step1: string;
   quote_step2: string;
-  quote_phone: string;
-  quote_phone_ph: string;
-  quote_company: string;
-  quote_company_ph: string;
-  quote_budget: string;
-  quote_budget_opts: string[];
-  quote_timeline: string;
-  quote_timeline_opts: string[];
-  quote_content: string;
-  quote_content_opts: string[];
   quote_next: string;
   quote_back: string;
   // services modal

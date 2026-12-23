@@ -18,9 +18,6 @@ const ro: I18nData = {
   promises: ["Site gata în 7–10 zile", "Site-ul și domeniul sunt 100% ale tale", "Preț fix, fără costuri ascunse", "Îți răspund oameni reali, în aceeași zi lucrătoare"],
   problem: {"h2": "Clienții te caută pe Google înainte să te sune. Ce găsesc?", "p": "Majoritatea oamenilor își aleg furnizorul de pe telefon, în câteva secunde. Dacă nu te găsesc sau nu le inspiri încredere, sună la concurență.", "items": [{"h": "Nu ai site deloc", "p": "Te găsesc doar cei care te știu deja. Ceilalți nici nu află că exiști."}, {"h": "Site-ul tău e vechi", "p": "Nu arată bine pe telefon, se încarcă greu și nu spune clar ce faci."}, {"h": "Nu ai timp de partea online", "p": "Te ocupi de clienți și de afacere. Postările, Google și site-ul rămân mereu „pe mâine”."}]},
   cta_projects: "Vezi proiectele",
-  stat_label: "termen obișnuit pentru un landing page",
-  stat_delta: "▼ față de 4–6 săptămâni la majoritatea agențiilor",
-  lang_toggle: "EN",
   for_who: ["✓ Antreprenori", "✓ Afaceri mici și mijlocii", "✓ Startup-uri"],
   proof_items: [
     { num: "7", unit: "", label: "proiecte și șabloane live" },
@@ -29,35 +26,6 @@ const ro: I18nData = {
     { num: "3", unit: "luni", label: "de mentenanță gratuită, în funcție de pachet" },
   ],
   urgency: "Programăm proiecte pentru săptămânile următoare",
-  // positioning
-  pos_tag: "poziționare",
-  pos_h2: "Cine suntem, cu cine lucrăm<br/> și de ce contează.",
-  pos_sub:
-    "O imagine clară despre ce face Artcllick, ca să decizi repede dacă suntem partenerul potrivit.",
-  pos_rows: [
-    {
-      key: "Pentru",
-      val: "<strong>Antreprenori, afaceri mici și startup-uri</strong> <em>care vor ca site-ul să aducă clienți, nu doar să existe.</em>",
-    },
-    {
-      key: "Care",
-      val: "<em>S-au săturat de agenții lente și scumpe sau de freelanceri fără viziune de business și vor un partener care</em> <strong>măsoară succesul în rezultate, nu în ore facturate.</strong>",
-    },
-    {
-      key: "Artcllick",
-      val: "Este un studio full-stack de dezvoltare web care livrează site-uri și aplicații la comandă în câteva zile, cu strategie inclusă în fiecare proiect.",
-      highlight: true,
-    },
-    {
-      key: "Spre deosebire de",
-      val: "<em>Agențiile care livrează un șablon după luni de zile</em> sau <em>freelancerii care dispar după lansare</em>, fără documentație și fără continuitate.",
-    },
-    {
-      key: "Oferim",
-      val: "<strong>Execuție rapidă</strong>, <strong>gândire de business</strong> și <strong>responsabilitate directă</strong>: un singur om de contact, preț fix și fiecare angajament în scris.",
-      highlight: true,
-    },
-  ],
   // services
   tag_services: "servicii",
   svc_bento_h2: "Fiecare proiect se măsoară<br/> într-un singur fel: creșterea ta.",
@@ -132,38 +100,7 @@ const ro: I18nData = {
       p: "Fără intermediari. Actualizări zilnice, previzualizare live din prima zi și răspuns în aceeași zi lucrătoare.",
     },
   ],
-  // compare
-  cmp_tag: "comparație",
-  cmp_h2: "Cum se compară Artcllick.",
-  cmp_p:
-    "Nu e doar despre preț. E despre valoarea totală: viteză, calitate, gândire de business și responsabilitate.",
-  cmp_headers: ["Criteriu", "Agenție tipică", "Freelancer ieftin", "✦ Artcllick"],
-  cmp_rows: [
-    ["Termen de livrare", "6–12 săptămâni", "2–4 săptămâni", "2 zile – 2 săptămâni"],
-    ["Strategie de business", "◐ uneori", "✗ rar", "✓ din prima zi"],
-    ["Cod la comandă, fără șabloane", "◐ depinde de buget", "✗ rar", "✓ garantat în scris"],
-    ["Un singur om de contact", "✗ account manageri", "✓ da", "✓ da"],
-    ["Preț fix", "✗ costuri care cresc", "◐ uneori", "✓ mereu"],
-    ["Actualizări despre progres", "◐ rapoarte săptămânale", "✗ neregulat", "✓ zilnic"],
-    ["Totul îți aparține", "✗ deseori blocat", "◐ uneori", "✓ 100%"],
-  ],
-  // manifesto
-  mani_tag: "de ce existăm",
-  mani_quote:
-    "„Sunt mulți care fac site-uri și mulți care vând strategie. Mult mai puțini le fac pe amândouă repede, onest și asumat.”",
-  mani_p1:
-    "Am văzut prea multe afaceri bune care au stat luni de zile cu o agenție, ca să primească un șablon ușor personalizat.",
-  mani_p2:
-    "Am văzut și freelanceri care livrează ceva ce funcționează și apoi dispar, fără documentație și fără acces la conturi.",
-  mani_p3:
-    "Artcllick stă între aceste extreme: destul de mic încât să-i pese de fiecare proiect, destul de capabil încât să livreze ce promit agențiile mari, mai repede și mai transparent.",
-  mani_p4:
-    "Investim în instrumente și procese moderne, iar timpul câștigat îl folosim ca să ne gândim la afacerea ta.",
-  mani_founder: "Studio Artcllick",
-  mani_role: "Dezvoltare web full-stack",
   // projects
-  tag_projects: "proiecte alese",
-  h2_projects: "Proiecte reale, live acum",
   work_tag: "proiecte alese",
   work_h2: "Proiecte reale, live acum",
   work_counter: "proiecte",
@@ -281,11 +218,6 @@ const ro: I18nData = {
   footer_tagline: "Studio de dezvoltare web pentru afaceri care vor să crească.",
   footer_contact_title: "Contact",
   footer_links_title: "Navigare",
-  footer_links: [
-    { label: "Servicii", tab: "services" },
-    { label: "Proiecte", tab: "projects" },
-    { label: "Proces", tab: "process" },
-  ],
   footer_social_title: "Social",
   footer_available: "Disponibil pentru proiecte noi",
   footer_legal: "Toate drepturile rezervate.",
@@ -297,43 +229,14 @@ const ro: I18nData = {
   modal_name: "Numele tău",
   modal_name_ph: "Ion Popescu",
   modal_email_ph: "ion@firma.ro",
-  modal_type: "Tipul proiectului",
-  modal_opts: [
-    "Site de prezentare",
-    "Magazin online",
-    "Aplicație web / dashboard",
-    "Șabloane email / bannere",
-    "Altceva",
-  ],
   modal_msg: "Spune-ne pe scurt despre proiect",
   modal_msg_ph: "Avem nevoie de un site nou pentru...",
   modal_submit: "Trimite mesajul →",
-  modal_note: "Răspundem într-o zi lucrătoare.",
   modal_ok_h3: "Mesaj trimis!",
   modal_ok_p: "Mulțumim că ne-ai scris. Îți răspundem în aceeași zi lucrătoare.",
   // quote form
   quote_step1: "Despre tine",
   quote_step2: "Proiectul tău",
-  quote_phone: "Telefon",
-  quote_phone_ph: "+40 7xx xxx xxx",
-  quote_company: "Firmă / proiect",
-  quote_company_ph: "Firma SRL",
-  quote_budget: "Buget estimat",
-  quote_budget_opts: [
-    "Sub 500 €",
-    "500 – 1.000 €",
-    "1.000 – 2.500 €",
-    "Peste 2.500 €",
-    "Aș vrea o recomandare",
-  ],
-  quote_timeline: "Termen dorit",
-  quote_timeline_opts: ["Urgent (într-o săptămână)", "2–3 săptămâni", "Într-o lună", "Nu mă grăbesc"],
-  quote_content: "Ai textele pregătite?",
-  quote_content_opts: [
-    "Da, am textele pregătite",
-    "Parțial, am câteva idei",
-    "Nu, am nevoie de ajutor",
-  ],
   quote_next: "Continuă →",
   quote_back: "← Înapoi",
   // services modal

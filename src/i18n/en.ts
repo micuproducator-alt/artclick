@@ -18,9 +18,6 @@ const en: I18nData = {
   promises: ["Website ready in 7–10 days", "Your site and domain are 100% yours", "Fixed price, no hidden costs", "Real people reply the same working day"],
   problem: {"h2": "Customers look you up on Google before they call. What do they find?", "p": "Most people choose a provider on their phone, in a few seconds. If they can't find you, or you don't look trustworthy, they call your competitor.", "items": [{"h": "You don't have a website", "p": "Only people who already know you can find you. Everyone else never learns you exist."}, {"h": "Your website is outdated", "p": "It looks wrong on a phone, loads slowly and doesn't say clearly what you do."}, {"h": "You have no time for the online side", "p": "You look after customers and the business. Posts, Google and the website are always left for tomorrow."}]},
   cta_projects: "View our work",
-  stat_label: "typical landing page delivery",
-  stat_delta: "▼ vs. 4–6 weeks at most agencies",
-  lang_toggle: "",
   for_who: ["✓ Founders", "✓ Small & mid-size businesses", "✓ Startups"],
   proof_items: [
     { num: "7", unit: "", label: "live projects & templates" },
@@ -29,35 +26,6 @@ const en: I18nData = {
     { num: "3", unit: "mo", label: "of free maintenance, depending on package" },
   ],
   urgency: "Now booking projects for the coming weeks",
-  // positioning
-  pos_tag: "positioning",
-  pos_h2: "Who we are, who we work with,<br/> and why it matters.",
-  pos_sub:
-    "A clear picture of where Artcllick fits, so you can decide quickly whether we are the right partner.",
-  pos_rows: [
-    {
-      key: "For",
-      val: "<strong>Founders, small businesses and startups</strong> <em>who want their website to bring in clients, not just exist.</em>",
-    },
-    {
-      key: "Who",
-      val: "<em>Are tired of slow, expensive agencies or freelancers without a business perspective, and want a partner who</em> <strong>measures success in results, not billable hours.</strong>",
-    },
-    {
-      key: "Artcllick",
-      val: "Is a full-stack web development studio that delivers custom websites and applications in days, with strategy built into every project.",
-      highlight: true,
-    },
-    {
-      key: "Unlike",
-      val: "<em>Agencies that take months to deliver a template</em> or <em>freelancers who disappear after launch</em>, leaving no documentation and no continuity.",
-    },
-    {
-      key: "We offer",
-      val: "<strong>Fast execution</strong>, <strong>business thinking</strong> and <strong>direct accountability</strong>: one point of contact, a fixed price and every commitment in writing.",
-      highlight: true,
-    },
-  ],
   // services
   tag_services: "services",
   svc_bento_h2: "Every project is measured<br/> by one thing: your growth.",
@@ -132,38 +100,7 @@ const en: I18nData = {
       p: "No account managers in between. Daily updates, a live preview from day one and answers the same working day.",
     },
   ],
-  // compare
-  cmp_tag: "comparison",
-  cmp_h2: "How Artcllick compares.",
-  cmp_p:
-    "It's not just about price. It's about the total value: speed, quality, business thinking and accountability.",
-  cmp_headers: ["Criteria", "Typical agency", "Budget freelancer", "✦ Artcllick"],
-  cmp_rows: [
-    ["Delivery time", "6–12 weeks", "2–4 weeks", "2 days – 2 weeks"],
-    ["Business strategy", "◐ sometimes", "✗ rarely", "✓ from day one"],
-    ["Custom code, no templates", "◐ depends on budget", "✗ rarely", "✓ guaranteed in writing"],
-    ["Single point of contact", "✗ account managers", "✓ yes", "✓ yes"],
-    ["Fixed price", "✗ scope creep", "◐ sometimes", "✓ always"],
-    ["Progress updates", "◐ weekly reports", "✗ irregular", "✓ daily"],
-    ["You own everything", "✗ often locked in", "◐ sometimes", "✓ 100%"],
-  ],
-  // manifesto
-  mani_tag: "why we exist",
-  mani_quote:
-    '"There are plenty of people who build websites and plenty who sell strategy. Far fewer do both quickly, honestly and with real accountability."',
-  mani_p1:
-    "We have seen too many good businesses spend months with agencies, only to receive a lightly customized template.",
-  mani_p2:
-    "We have also seen freelancers deliver something that works and then disappear, leaving no documentation and no access to accounts.",
-  mani_p3:
-    "Artcllick sits between those extremes: small enough to care about every project, capable enough to deliver what larger agencies promise, faster and more transparently.",
-  mani_p4:
-    "We invest in modern tools and processes so that the time we save goes into thinking about your business.",
-  mani_founder: "Artcllick Studio",
-  mani_role: "Full-stack web development",
   // projects
-  tag_projects: "selected work",
-  h2_projects: "Real projects, live today",
   work_tag: "selected work",
   work_h2: "Real projects, live today",
   work_counter: "projects",
@@ -281,11 +218,6 @@ const en: I18nData = {
   footer_tagline: "Web development studio for businesses that want to grow.",
   footer_contact_title: "Contact",
   footer_links_title: "Navigation",
-  footer_links: [
-    { label: "Services", tab: "services" },
-    { label: "Work", tab: "projects" },
-    { label: "Process", tab: "process" },
-  ],
   footer_social_title: "Social",
   footer_available: "Available for new projects",
   footer_legal: "All rights reserved.",
@@ -298,43 +230,14 @@ const en: I18nData = {
   modal_name: "Your name",
   modal_name_ph: "Jane Smith",
   modal_email_ph: "jane@company.com",
-  modal_type: "Project type",
-  modal_opts: [
-    "Business website",
-    "Online store",
-    "Web app / dashboard",
-    "Email templates / banners",
-    "Something else",
-  ],
   modal_msg: "Tell us briefly about your project",
   modal_msg_ph: "We need a new website for...",
   modal_submit: "Send message →",
-  modal_note: "We reply within one working day.",
   modal_ok_h3: "Message sent!",
   modal_ok_p: "Thanks for reaching out. We'll get back to you the same working day.",
   // quote form
   quote_step1: "About you",
   quote_step2: "Your project",
-  quote_phone: "Phone",
-  quote_phone_ph: "+44 7700 900000",
-  quote_company: "Company / project",
-  quote_company_ph: "Company Ltd",
-  quote_budget: "Estimated budget",
-  quote_budget_opts: [
-    "Under €500",
-    "€500 – €1,000",
-    "€1,000 – €2,500",
-    "€2,500+",
-    "I'd like a recommendation",
-  ],
-  quote_timeline: "Desired timeline",
-  quote_timeline_opts: ["Urgent (within 1 week)", "2–3 weeks", "Within a month", "No rush"],
-  quote_content: "Do you have content ready?",
-  quote_content_opts: [
-    "Yes, I have the copy ready",
-    "Partly, I have some ideas",
-    "No, I need help with it",
-  ],
   quote_next: "Continue →",
   quote_back: "← Back",
   // services modal
