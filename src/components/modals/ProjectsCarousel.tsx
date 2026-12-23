@@ -29,7 +29,7 @@ export default function ProjectsCarousel() {
   return (
     <Modal isOpen={open === 'projects'} wide>
       <div className="font-mono text-[12px] text-mint uppercase tracking-[0.08em] mb-3 flex items-center gap-2">
-        <span className="w-3.5 h-px bg-mint inline-block" />{i18n.proj_tag}
+        <span className="w-3.5 h-px bg-signal inline-block" />{i18n.proj_tag}
       </div>
       <h3 className="font-bricolage font-bold text-[24px] tracking-[-0.02em] mb-6">{i18n.proj_h3}</h3>
 
@@ -70,7 +70,7 @@ export default function ProjectsCarousel() {
             <button key={i} onClick={() => goTo(i)}
               aria-label={`${i + 1} / ${i18n.proj_items.length}`} aria-current={i === current}
               className={`rounded-full transition-all duration-300
-                ${i === current ? 'w-[22px] h-[7px] bg-mint' : 'w-[7px] h-[7px] bg-[var(--glass-border-hi)]'}`}
+                ${i === current ? 'w-[22px] h-[7px] bg-signal' : 'w-[7px] h-[7px] bg-[var(--glass-border-hi)]'}`}
             />
           ))}
         </div>
@@ -78,13 +78,13 @@ export default function ProjectsCarousel() {
           <button onClick={() => goTo(current - 1)} aria-label="←"
             className="w-[46px] h-[46px] rounded-full border border-[var(--glass-border-hi)]
               bg-white/[0.06] flex items-center justify-center text-ink
-              hover:bg-mint hover:border-mint hover:text-bg transition-all duration-200">
+              hover:bg-signal hover:border-signal hover:text-on-signal transition-all duration-200">
             <PrevIcon />
           </button>
           <button onClick={() => goTo(current + 1)} aria-label="→"
             className="w-[46px] h-[46px] rounded-full border border-[var(--glass-border-hi)]
               bg-white/[0.06] flex items-center justify-center text-ink
-              hover:bg-mint hover:border-mint hover:text-bg transition-all duration-200">
+              hover:bg-signal hover:border-signal hover:text-on-signal transition-all duration-200">
             <NextIcon />
           </button>
         </div>

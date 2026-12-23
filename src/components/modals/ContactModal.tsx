@@ -37,7 +37,7 @@ export default function ContactModal() {
   const inputCls = `w-full bg-white/5 border-2 border-white/12 rounded-xl
     px-4 py-3 text-ink text-[14px] font-inter placeholder:text-ink-faint/60
     focus:outline-none focus:border-mint focus:bg-mint/5
-    focus:shadow-[0_0_0_3px_rgba(13,217,197,0.1)] transition-all duration-200 cursor-text`
+    focus:shadow-[0_0_0_3px_rgb(var(--c-accent)/0.1)] transition-all duration-200 cursor-text`
 
   return (
     <Modal isOpen={open === 'contact'}>
@@ -45,7 +45,7 @@ export default function ContactModal() {
         <div className="text-center py-6">
           <div className="w-14 h-14 rounded-full bg-mint/15 border border-mint/30 flex items-center justify-center mx-auto mb-5">
             <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-              <path d="M5 14L11.5 20.5L23 8" stroke="#0DD9C5" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M5 14L11.5 20.5L23 8" style={{ stroke: 'rgb(var(--c-accent))' }} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </div>
           <h3 className="font-bricolage font-bold text-[22px] text-ink mb-2">{i18n.modal_ok_h3}</h3>
@@ -54,7 +54,7 @@ export default function ContactModal() {
       ) : (
         <>
           <div className="flex items-center gap-2 mb-3">
-            <span className="w-4 h-px bg-mint" />
+            <span className="w-4 h-px bg-signal" />
             <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-mint">{i18n.modal_tag}</span>
           </div>
           <h3 className="font-bricolage font-bold text-[24px] tracking-[-0.02em] text-ink mb-1.5">{i18n.modal_h3}</h3>
@@ -82,8 +82,8 @@ export default function ContactModal() {
               </p>
             )}
             <button type="submit" disabled={loading}
-              className="w-full py-3.5 rounded-full bg-mint text-bg font-bold text-[15px] mt-1
-                hover:bg-[#3BE3D2] transition-all disabled:opacity-50
+              className="w-full py-3.5 rounded-full bg-signal text-on-signal font-bold text-[15px] mt-1
+                hover:bg-signal-deep transition-all disabled:opacity-50
                 flex items-center justify-center gap-2">
               {loading ? (
                 <><svg className="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none">

@@ -35,12 +35,12 @@ function ProjectCard({ card, featured = false }: { card: WorkCard; featured?: bo
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex gap-1.5 flex-wrap">
           {card.pills?.map(pill => (
-            <span key={pill} className="text-[11px] px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.07] text-ink-dim">
+            <span key={pill} className="text-[11px] px-2.5 py-1 rounded-md bg-card border border-[var(--glass-border)] text-ink">
               {pill}
             </span>
           ))}
         </div>
-        {card.href && (
+        {(card.href || card.page) && (
           <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-mint group-hover:gap-2.5 transition-all">
             {card.link} <ArrowIcon />
           </span>
@@ -70,6 +70,10 @@ function ProjectCard({ card, featured = false }: { card: WorkCard; featured?: bo
       <div className="px-1 pb-1">{body}</div>
     </div>
   )
+
+  if (card.page) {
+    return <a href={card.page} className={cls}>{inner}</a>
+  }
 
   return card.href ? (
     <a href={card.href} target="_blank" rel="noopener noreferrer" className={cls} aria-label={`${card.h} — ${card.link}`}>

@@ -1,184 +1,184 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLang, rememberLang } from "../../context/LangContext";
 import { useModal } from "../../context/ModalContext";
 
+// Text that rolls up on hover (same effect as the Pe Bune capsule navbar).
+function Roll({ children }: { children: string }) {
+  return (
+    <span className="roll">
+      <span className="roll-inner">
+        <span>{children}</span>
+        <span aria-hidden="true">{children}</span>
+      </span>
+    </span>
+  );
+}
+
 export default function Header() {
   const { i18n, lang, altHref } = useLang();
+  const { openModal } = useModal();
   const otherLang = lang === "ro" ? "en" : "ro";
   const homeHref = lang === "ro" ? "/ro/" : "/";
-  const { openModal } = useModal();
+  const [compact, setCompact] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const openBtnRef = useRef<HTMLButtonElement>(null);
 
-  const navItems = [
-    {
-      label: i18n.nav_services,
-      action: () => {
-        openModal("services");
-        setMenuOpen(false);
-      },
-    },
-    {
-      label: i18n.nav_projects,
-      action: () => {
-        openModal("projects");
-        setMenuOpen(false);
-      },
-    },
-    {
-      label: i18n.nav_pricing,
-      href: "#pricing",
-      action: () => setMenuOpen(false),
-    },
-    {
-      label: i18n.nav_process,
-      action: () => {
-        openModal("process");
-        setMenuOpen(false);
-      },
-    },
+  // Desktop: the capsule tucks its links away when scrolling down and opens again when scrolling up.
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 992px)");
+    let lastY = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (!desktop.matches || y < 140) setCompact(false);
+        else if (y > lastY + 4) setCompact(true);
+        else if (y < lastY - 4) setCompact(false);
+        lastY = y;
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Mobile menu: lock scroll, close with Escape, keep focus inside.
+  useEffect(() => {
+    if (!menuOpen) return;
+    document.body.style.overflow = "hidden";
+    const panel = menuRef.current;
+    const focusables = () =>
+      Array.from(panel?.querySelectorAll<HTMLElement>("a, button") ?? []);
+    focusables()[0]?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Tab") {
+        const f = focusables();
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      openBtnRef.current?.focus();
+    };
+  }, [menuOpen]);
+
+  const close = () => setMenuOpen(false);
+  const items: { label: string; href?: string; action?: () => void }[] = [
+    { label: i18n.nav_services, action: () => { close(); openModal("services"); } },
+    { label: i18n.nav_projects, action: () => { close(); openModal("projects"); } },
+    { label: i18n.nav_pricing, href: `${homeHref}#pricing` },
+    { label: i18n.nav_process, action: () => { close(); openModal("process"); } },
+    { label: i18n.nav_faq, href: `${homeHref}#faq` },
   ];
+
+  const langLink = (cls: string) => (
+    <a
+      href={altHref}
+      hrefLang={otherLang}
+      lang={otherLang}
+      onClick={() => rememberLang(otherLang)}
+      aria-label={`${i18n.ui.lang_switch}, ${i18n.ui.lang_switch_label}`}
+      title={i18n.ui.lang_switch_label}
+      className={cls}
+    >
+      <Roll>{i18n.ui.lang_switch}</Roll>
+    </a>
+  );
 
   return (
     <>
-      <header
-        className="fixed top-0 left-0 right-0 z-[200] py-4 md:py-5
-        backdrop-blur-xl bg-bg/80 border-b border-[var(--line)]"
-      >
-        <div className="wrap flex items-center justify-between">
-          {/* Logo */}
-          <a href={homeHref} aria-label={i18n.ui.home_label} className="font-bricolage font-bold text-[19px] flex items-center gap-2 text-ink">
-            <span className="w-[7px] h-[7px] rounded-full bg-mint" />
-            Artcllick
+      <header className="fixed top-3.5 inset-x-0 z-[200] flex justify-center px-2.5 pointer-events-none">
+        <div className={`capsule on-dark pointer-events-auto ${compact ? "is-compact" : ""}`}>
+          <a href={homeHref} className="capsule-logo">
+            <span className="capsule-mark" aria-hidden="true">A</span>
+            <span className="capsule-word">Artcllick</span>
           </a>
 
-          {/* Desktop nav */}
-          <nav className="hidden sm:flex items-center gap-8">
-            {navItems.map((item) =>
-              "href" in item ? (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="text-sm text-ink-dim hover:text-mint transition-colors font-inter font-medium"
-                >
-                  {item.label}
-                </a>
-              ) : (
-                <button
-                  key={item.label}
-                  onClick={item.action}
-                  className="text-sm text-ink-dim hover:text-mint transition-colors
-                  bg-transparent border-none font-inter font-medium"
-                >
-                  {item.label}
-                </button>
-              ),
-            )}
+          <nav className="capsule-links" aria-label={i18n.ui.nav_label}>
+            <ul>
+              {items.map((it) => (
+                <li key={it.label}>
+                  {it.href ? (
+                    <a href={it.href} className="nav-link"><Roll>{it.label}</Roll></a>
+                  ) : (
+                    <button type="button" onClick={it.action} className="nav-link"><Roll>{it.label}</Roll></button>
+                  )}
+                </li>
+              ))}
+            </ul>
           </nav>
 
-          <div className="hidden sm:flex items-center gap-3">
-            <a
-              href={altHref}
-              hrefLang={otherLang}
-              lang={otherLang}
-              onClick={() => rememberLang(otherLang)}
-              aria-label={`${i18n.ui.lang_switch}, ${i18n.ui.lang_switch_label}`}
-              title={i18n.ui.lang_switch_label}
-              className="h-9 min-w-[44px] px-3 inline-flex items-center justify-center rounded-full border border-white/15 text-[12.5px] font-mono text-ink-dim hover:text-mint hover:border-mint/50 transition-colors"
-            >
-              {i18n.ui.lang_switch}
-            </a>
-            <button
-              onClick={() => openModal("contact")}
-              className="px-5 py-2.5 rounded-full bg-mint text-bg text-[13.5px] font-semibold
-                hover:bg-[#3BE3D2] transition-colors"
-            >
-              {i18n.nav_cta}
-            </button>
-          </div>
+          {langLink("nav-link nav-lang")}
 
-          {/* Mobile */}
-          <div className="flex sm:hidden items-center gap-2">
-            <a
-              href={altHref}
-              hrefLang={otherLang}
-              lang={otherLang}
-              onClick={() => rememberLang(otherLang)}
-              aria-label={`${i18n.ui.lang_switch}, ${i18n.ui.lang_switch_label}`}
-              title={i18n.ui.lang_switch_label}
-              className="h-9 min-w-[44px] px-3 inline-flex items-center justify-center rounded-full border border-white/15 text-[12.5px] font-mono text-ink-dim"
-            >
-              {i18n.ui.lang_switch}
-            </a>
-            <button
-              onClick={() => setMenuOpen((o) => !o)}
-              aria-label={menuOpen ? i18n.ui.menu_close : i18n.ui.menu_open}
-              aria-expanded={menuOpen}
-              className="w-9 h-9 flex flex-col items-center justify-center gap-1.5
-                rounded-full border border-[var(--glass-border)] bg-[var(--glass)]"
-            >
-              <span
-                className={`block w-4 h-px bg-ink transition-all ${menuOpen ? "rotate-45 translate-y-[3px]" : ""}`}
-              />
-              <span
-                className={`block w-4 h-px bg-ink transition-all ${menuOpen ? "opacity-0" : ""}`}
-              />
-              <span
-                className={`block w-4 h-px bg-ink transition-all ${menuOpen ? "-rotate-45 -translate-y-[3px]" : ""}`}
-              />
-            </button>
-          </div>
+          <button type="button" onClick={() => openModal("quote")} className="capsule-cta">
+            <Roll>{i18n.nav_cta.replace(" →", "")}</Roll>
+          </button>
+
+          <button
+            ref={openBtnRef}
+            type="button"
+            className="capsule-menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen(true)}
+          >
+            {i18n.ui.menu_label}
+          </button>
         </div>
       </header>
 
-      {/* Mobile overlay */}
+      {/* Mobile: full-screen menu */}
       <div
-        className={`fixed inset-0 z-[190] md:hidden transition-all duration-300
-        ${menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
-        onClick={() => setMenuOpen(false)}
+        id="mobile-menu"
+        ref={menuRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={i18n.ui.menu_label}
+        className={`menu-overlay on-dark ${menuOpen ? "is-open" : ""}`}
+        hidden={!menuOpen}
       >
-        <div className="absolute inset-0 bg-bg/60 backdrop-blur-sm" />
-      </div>
-
-      {/* Mobile drawer */}
-      <div
-        className={`fixed top-[58px] left-3 right-3 xs:top-[65px] xs:left-4 xs:right-4 z-[195] md:hidden
-        bg-bg-2 border border-[var(--glass-border)] rounded-2xl p-6 shadow-xl
-        transition-all duration-300
-        ${menuOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-4 pointer-events-none"}`}
-      >
-        <nav className="flex flex-col gap-1 mb-5">
-          {navItems.map((item) =>
-            "href" in item ? (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={item.action}
-                className="text-left py-3 px-4 text-[15px] text-ink-dim hover:text-mint hover:bg-mint/5
-                rounded-xl transition-all font-inter"
-              >
-                {item.label}
-              </a>
-            ) : (
-              <button
-                key={item.label}
-                onClick={item.action}
-                className="text-left py-3 px-4 text-[15px] text-ink-dim hover:text-mint hover:bg-mint/5
-                rounded-xl transition-all bg-transparent border-none font-inter"
-              >
-                {item.label}
-              </button>
-            ),
-          )}
-        </nav>
-        <button
-          onClick={() => {
-            openModal("contact");
-            setMenuOpen(false);
-          }}
-          className="w-full py-3 rounded-full bg-mint text-bg font-semibold text-[14px]"
-        >
-          {i18n.nav_cta}
-        </button>
+        <div className="flex items-center justify-between p-1.5">
+          <a href={homeHref} className="capsule-logo" onClick={close}>
+            <span className="capsule-mark" aria-hidden="true">A</span>
+            <span className="capsule-word">Artcllick</span>
+          </a>
+          <button type="button" className="capsule-menu !inline-flex" onClick={close}>
+            {i18n.ui.menu_close_short}
+          </button>
+        </div>
+        <ul className="menu-big">
+          {items.map((it) => (
+            <li key={it.label}>
+              {it.href ? (
+                <a href={it.href} onClick={close}>{it.label}</a>
+              ) : (
+                <button type="button" onClick={it.action}>{it.label}</button>
+              )}
+            </li>
+          ))}
+        </ul>
+        <div className="grid gap-4 px-1.5">
+          <button
+            type="button"
+            onClick={() => { close(); openModal("quote"); }}
+            className="w-full py-3.5 rounded-xl bg-signal text-on-signal font-bold text-[15px]"
+          >
+            {i18n.cta_btn}
+          </button>
+          <div className="flex items-center justify-between text-[14px] text-ink-dim">
+            <a href="mailto:artclickon@outlook.com" className="text-mint underline underline-offset-4">artclickon@outlook.com</a>
+            {langLink("nav-link nav-lang")}
+          </div>
+        </div>
       </div>
     </>
   );

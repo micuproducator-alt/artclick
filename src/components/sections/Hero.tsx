@@ -55,10 +55,12 @@ export default function Hero() {
   })
 
   return (
-    <section className="relative z-10 overflow-hidden pt-[110px] pb-12 md:pt-[140px] md:pb-16">
+    <section className="on-dark bg-bg relative z-10 overflow-hidden pt-[110px] pb-12 md:pt-[140px] md:pb-16">
+      {/* technical grid, as in the Pe Bune hero */}
+      <div aria-hidden="true" className="hero-grid absolute inset-0 pointer-events-none" />
       {/* soft background light */}
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none
-        bg-[radial-gradient(ellipse_60%_50%_at_75%_30%,rgba(13,217,197,0.08),transparent_70%)]" />
+        bg-[radial-gradient(ellipse_60%_50%_at_75%_30%,rgb(var(--c-accent)/0.08),transparent_70%)]" />
 
       <div className="wrap w-full relative z-10">
         <div className="grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-14 items-center">
@@ -66,8 +68,8 @@ export default function Hero() {
           <div>
             <div style={fade(0)}
               className="inline-flex items-center gap-2 px-3 py-1.5 border border-white/10
-                rounded-full bg-white/[0.03] text-[12px] text-ink-dim mb-6 w-fit">
-              <span className="w-[6px] h-[6px] rounded-full bg-mint flex-shrink-0" />
+                rounded-full bg-white/[0.03] text-[12px] text-ink mb-6 w-fit">
+              <span className="w-[6px] h-[6px] rounded-full bg-signal flex-shrink-0" />
               {i18n.status}
             </div>
 
@@ -82,11 +84,15 @@ export default function Hero() {
               <MagneticBtn variant="ghost" onClick={() => openModal('projects')} className="w-full xs:w-auto justify-center">{i18n.cta_projects}</MagneticBtn>
             </div>
 
+            <p style={fade(0.35)} className="text-[13.5px] text-ink-dim mb-6 -mt-2">
+              {i18n.hero_sub.split(' · ')[0]} · <a href="#pricing" className="text-mint underline underline-offset-4 hover:no-underline">{i18n.hero_sub.split(' · ')[1]}</a>
+            </p>
+
             <div style={fade(0.4)} className="flex gap-x-5 gap-y-2 flex-wrap text-[13px] text-ink-dim">
               {i18n.for_who.map((pill, i) => (
                 <span key={i} className="inline-flex items-center gap-1.5">
                   <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                    <path d="M2 6L5 9L10 3" stroke="#0DD9C5" strokeWidth="1.6" strokeLinecap="round"/>
+                    <path d="M2 6L5 9L10 3" style={{ stroke: 'rgb(var(--c-accent))' }} strokeWidth="1.6" strokeLinecap="round"/>
                   </svg>
                   {pill.replace(/^✓\s*/, '')}
                 </span>

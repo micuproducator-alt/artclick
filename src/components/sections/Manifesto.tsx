@@ -21,12 +21,12 @@ export default function Manifesto() {
             </blockquote>
             <div className="inline-flex items-center gap-3 mt-5 md:mt-7 px-3 md:px-4 py-3
               border border-[var(--glass-border)] rounded-full bg-[var(--glass)]">
-              <div className="w-9 h-9 rounded-full flex items-center justify-center font-bricolage font-bold text-[14px] text-bg flex-shrink-0"
-                style={{ background: 'linear-gradient(135deg, #0DD9C5, #38BDF8)' }}>
+              <div className="w-9 h-9 rounded-full flex items-center justify-center font-bricolage font-bold text-[14px] text-on-signal flex-shrink-0"
+                style={{ background: 'linear-gradient(135deg, rgb(var(--c-accent)), rgb(var(--c-accent)))' }}>
                 A
               </div>
               <div>
-                <span className="text-[13px] text-bg font-medium block">{i18n.mani_founder}</span>
+                <span className="text-[13px] text-on-signal font-medium block">{i18n.mani_founder}</span>
                 <span className="text-[12px] text-ink-dim block mt-0.5">{i18n.mani_role}</span>
               </div>
             </div>

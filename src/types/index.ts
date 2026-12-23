@@ -46,6 +46,8 @@ export interface ProofItem {
 }
 
 export interface WorkCard {
+  /** internal page on artcllick.ro (template landing page) */
+  page?: string;
   tag: string;
   h: string;
   p: string;
@@ -252,6 +254,9 @@ export interface I18nData {
   proj_items: ProjItem[];
   // new: pricing, faq, meta, interface strings
   nav_pricing: string;
+  hero_sub: string;
+  promises: string[];
+  problem: { h2: string; p: string; items: { h: string; p: string }[] };
   nav_faq: string;
   pkg: PkgData;
   faq: FaqData;
@@ -276,4 +281,5 @@ export type UiKey =
   | "q_when" | "q_when_1" | "q_when_2" | "q_when_3" | "q_when_4"
   | "q_package" | "q_package_none"
   | "q_send" | "q_nospam"
+  | "menu_label" | "menu_close_short" | "nav_label"
   | "reel_label" | "reel_live" | "reel_paused" | "reel_alt" | "reel_pause" | "reel_play" | "reel_caption";

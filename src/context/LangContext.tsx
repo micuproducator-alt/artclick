@@ -12,9 +12,9 @@ interface LangContextValue {
 const LangContext = createContext<LangContextValue | null>(null)
 
 // English lives at "/", Romanian at "/ro/". Each version is prerendered at build time.
-export function LangProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
+export function LangProvider({ lang, altHref, children }: { lang: Lang; altHref?: string; children: ReactNode }) {
   return (
-    <LangContext.Provider value={{ lang, i18n: t(lang), altHref: lang === 'ro' ? '/' : '/ro/' }}>
+    <LangContext.Provider value={{ lang, i18n: t(lang), altHref: altHref ?? (lang === 'ro' ? '/' : '/ro/') }}>
       {children}
     </LangContext.Provider>
   )

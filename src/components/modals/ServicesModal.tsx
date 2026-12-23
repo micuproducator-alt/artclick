@@ -22,7 +22,7 @@ export default function ServicesModal() {
   return (
     <Modal isOpen={open === 'services'} wide>
       <div className="font-mono text-[12px] text-mint uppercase tracking-[0.08em] mb-3 flex items-center gap-2">
-        <span className="w-3.5 h-px bg-mint inline-block" />{i18n.svc_tag}
+        <span className="w-3.5 h-px bg-signal inline-block" />{i18n.svc_tag}
       </div>
       <h3 className="font-bricolage font-bold text-[26px] tracking-[-0.02em] mb-2">{i18n.svc_h3}</h3>
       <p className="text-[14px] text-ink-dim mb-7">{i18n.svc_sub}</p>
@@ -50,8 +50,8 @@ export default function ServicesModal() {
 
       <button
         onClick={() => openModal('quote')}
-        className="w-full py-3 rounded-full bg-mint border border-mint text-bg font-medium text-[14px]
-          hover:bg-[#3BE3D2] transition-all flex items-center justify-center gap-2">
+        className="w-full py-3 rounded-full bg-signal border border-signal text-on-signal font-medium text-[14px]
+          hover:bg-signal-deep transition-all flex items-center justify-center gap-2">
         {i18n.svc_cta} ↗
       </button>
     </Modal>

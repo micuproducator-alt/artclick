@@ -1,5 +1,6 @@
 import { useLang } from "../../context/LangContext";
 import { useModal } from "../../context/ModalContext";
+import { TEMPLATE_IDS, template, templatePath } from "../../i18n/templates";
 
 const LinkedInIcon = () => (
   <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
@@ -48,7 +49,7 @@ const ArrowIcon = () => (
 );
 
 export default function Footer() {
-  const { i18n } = useLang();
+  const { i18n, lang } = useLang();
   const { openModal } = useModal();
 
   const navLinks = [
@@ -56,13 +57,16 @@ export default function Footer() {
     { label: i18n.nav_projects, action: () => openModal("projects") },
     { label: i18n.nav_process, action: () => openModal("process") },
   ];
+  const home = lang === "ro" ? "/ro/" : "/";
   const anchorLinks = [
-    { label: i18n.ui.footer_pricing, href: "#pricing" },
-    { label: i18n.nav_faq, href: "#faq" },
+    { label: i18n.ui.footer_pricing, href: `${home}#pricing` },
+    { label: i18n.nav_faq, href: `${home}#faq` },
   ];
+  // Crawlable links to the template pages, on every page of the site
+  const templateLinks = TEMPLATE_IDS.map((id) => ({ href: templatePath(lang, id), label: template(lang, id).breadcrumb }));
 
   return (
-    <footer className="relative z-10 bg-bg-2 border-t border-[var(--line)]">
+    <footer className="on-dark relative z-10 bg-bg-2 border-t border-[var(--line)]">
       {/* ── Main content ── */}
       <div className="wrap py-8 xs:py-10 sm:py-14 lg:py-20">
         {/*
@@ -81,8 +85,8 @@ export default function Footer() {
           <div className="flex flex-col gap-4 col-span-2 sm:col-span-1">
             <div className="flex items-center gap-2">
               <span
-                className="w-[7px] h-[7px] rounded-full bg-mint flex-shrink-0"
-                style={{ boxShadow: "0 0 10px rgba(13,217,197,0.55)" }}
+                className="w-[7px] h-[7px] rounded-full bg-signal flex-shrink-0"
+                style={{ boxShadow: "0 0 10px rgb(var(--c-accent)/0.55)" }}
               />
               <span className="font-bricolage font-bold text-[18px] text-ink">
                 Artcllick
@@ -101,12 +105,12 @@ export default function Footer() {
                 gap: 8,
                 padding: "6px 14px",
                 borderRadius: 999,
-                border: "1px solid rgba(13,217,197,0.3)",
-                background: "rgba(13,217,197,0.07)",
+                border: "1px solid rgb(var(--c-accent)/0.3)",
+                background: "rgb(var(--c-accent)/0.07)",
                 width: "fit-content",
                 fontFamily: "monospace",
                 fontSize: 11.5,
-                color: "#0DD9C5",
+                color: "rgb(var(--c-accent))",
                 whiteSpace: "nowrap",
               }}
             >
@@ -116,7 +120,7 @@ export default function Footer() {
                   width: 6,
                   height: 6,
                   borderRadius: "50%",
-                  background: "#0DD9C5",
+                  background: "rgb(var(--c-accent))",
                   flexShrink: 0,
                   animation: "pulse 1.6s ease-in-out infinite",
                 }}
@@ -177,6 +181,16 @@ export default function Footer() {
                 </li>
               ))}
             {anchorLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="text-[11.5px] xs:text-[13px] text-ink-dim hover:text-ink transition-colors font-inter leading-tight"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            {templateLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}

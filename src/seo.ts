@@ -1,6 +1,7 @@
 // Builds the <head> tags for each language version. Used only at build time (scripts/prerender.mjs).
 import type { Lang } from './types'
 import { t } from './i18n'
+import { template, templatePath, type TemplateId } from './i18n/templates'
 
 export const SITE = 'https://www.artcllick.ro'
 export const PATHS: Record<Lang, string> = { en: '/', ro: '/ro/' }
@@ -11,7 +12,8 @@ const esc = (s: string) =>
 
 const num = (price: string) => price.replace(/[.,]/g, '')
 
-export function head(lang: Lang): string {
+export function head(lang: Lang, page?: TemplateId): string {
+  if (page) return templateHead(lang, page)
   const i = t(lang)
   const m = i.meta
   const url = SITE + PATHS[lang]
@@ -136,6 +138,82 @@ export function head(lang: Lang): string {
     <meta name="twitter:title" content="${esc(m.og_title)}" />
     <meta name="twitter:description" content="${esc(m.og_description)}" />
     <meta name="twitter:image" content="${SITE}/og-cover.jpg" />
+
+    <script type="application/ld+json">${ld}</script>`
+}
+
+function templateHead(lang: Lang, id: TemplateId): string {
+  const tp = template(lang, id)
+  const other: Lang = lang === 'ro' ? 'en' : 'ro'
+  const url = SITE + templatePath(lang, id)
+  const home = SITE + PATHS[lang]
+  const img = SITE + tp.image
+  const graph = [
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: tp.title,
+      description: tp.description,
+      inLanguage: lang,
+      isPartOf: { '@id': `${SITE}/#website` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: img },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Artcllick', item: home },
+        { '@type': 'ListItem', position: 2, name: tp.breadcrumb, item: url },
+      ],
+    },
+    {
+      '@type': 'CreativeWork',
+      '@id': `${url}#template`,
+      name: tp.h1,
+      description: tp.description,
+      genre: lang === 'ro' ? 'Șablon de site Webflow' : 'Webflow website template',
+      keywords: tp.keywords.join(', '),
+      image: img,
+      url: tp.marketplaceUrl ?? tp.demoUrl,
+      inLanguage: 'en',
+      creator: { '@id': `${SITE}/#business` },
+      publisher: { '@id': `${SITE}/#business` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      inLanguage: lang,
+      mainEntity: tp.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ]
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
+  return `
+    <title>${esc(tp.title)}</title>
+    <meta name="description" content="${esc(tp.description)}" />
+    <meta name="author" content="Artcllick" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="${url}" />
+    <link rel="alternate" hreflang="en" href="${SITE}${templatePath('en', id)}" />
+    <link rel="alternate" hreflang="ro" href="${SITE}${templatePath('ro', id)}" />
+    <link rel="alternate" hreflang="x-default" href="${SITE}${templatePath('en', id)}" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="${t(lang).meta.og_locale}" />
+    <meta property="og:locale:alternate" content="${t(other).meta.og_locale}" />
+    <meta property="og:url" content="${url}" />
+    <meta property="og:site_name" content="Artcllick" />
+    <meta property="og:title" content="${esc(tp.title)}" />
+    <meta property="og:description" content="${esc(tp.description)}" />
+    <meta property="og:image" content="${img}" />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="900" />
+    <meta property="og:image:alt" content="${esc(tp.imageAlt)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${esc(tp.title)}" />
+    <meta name="twitter:description" content="${esc(tp.description)}" />
+    <meta name="twitter:image" content="${img}" />
 
     <script type="application/ld+json">${ld}</script>`
 }

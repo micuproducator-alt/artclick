@@ -47,12 +47,12 @@ export default function Services() {
 
               {/* Info */}
               <div className="flex-1 min-w-0">
-                <div className="font-bricolage font-semibold text-[15px] md:text-[17px] text-ink">
+                <h3 className="font-bricolage font-semibold text-[15px] md:text-[17px] text-ink">
                   {item.h}
-                </div>
-                <div className="text-[12.5px] md:text-[13.5px] text-ink-dim mt-0.5 leading-[1.5] truncate">
+                </h3>
+                <p className="text-[12.5px] md:text-[13.5px] text-ink-dim mt-1 leading-[1.55] max-w-[640px]">
                   {item.p}
-                </div>
+                </p>
               </div>
 
               {/* Time badge */}

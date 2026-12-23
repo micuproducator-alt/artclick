@@ -11,8 +11,8 @@ function RadioCard({ label, selected, onClick }: { label: string; selected: bool
   return (
     <button type="button" onClick={onClick}
       className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all duration-200 border-2
-        ${selected ? 'border-mint bg-mint/12 shadow-[0_0_0_1px_rgba(13,217,197,0.25)]' : 'border-white/15 bg-white/4 hover:border-white/30 hover:bg-white/7'}`}>
-      <span className={`w-5 h-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-all duration-200 ${selected ? 'border-mint bg-mint' : 'border-white/40'}`}>
+        ${selected ? 'border-mint bg-mint/12 shadow-[0_0_0_1px_rgb(var(--c-accent)/0.25)]' : 'border-white/15 bg-white/4 hover:border-white/30 hover:bg-white/7'}`}>
+      <span className={`w-5 h-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-all duration-200 ${selected ? 'border-signal bg-signal' : 'border-white/40'}`}>
         {selected && <span className="w-[7px] h-[7px] rounded-full bg-bg block" />}
       </span>
       <span className={`text-[13.5px] font-medium ${selected ? 'text-ink' : 'text-ink-dim'}`}>{label}</span>
@@ -24,7 +24,7 @@ function Pill({ label, selected, onClick }: { label: string; selected: boolean; 
   return (
     <button type="button" onClick={onClick}
       className={`px-4 py-2 rounded-full border-2 text-[13px] font-medium transition-all duration-200
-        ${selected ? 'border-mint bg-mint/20 text-mint shadow-[0_0_12px_rgba(13,217,197,0.2)]' : 'border-white/15 bg-white/4 text-ink-dim hover:border-white/30 hover:text-ink'}`}>
+        ${selected ? 'border-mint bg-mint/20 text-mint shadow-[0_0_12px_rgb(var(--c-accent)/0.2)]' : 'border-white/15 bg-white/4 text-ink-dim hover:border-white/30 hover:text-ink'}`}>
       {label}
     </button>
   )
@@ -79,7 +79,7 @@ export default function QuoteModal() {
     }
   }
 
-  const inputCls = `w-full bg-white/5 border-2 border-white/12 rounded-xl px-4 py-3 text-ink text-[14px] font-inter placeholder:text-ink-faint/60 focus:outline-none focus:border-mint focus:bg-mint/5 focus:shadow-[0_0_0_3px_rgba(13,217,197,0.1)] transition-all duration-200 cursor-text`
+  const inputCls = `w-full bg-white/5 border-2 border-white/12 rounded-xl px-4 py-3 text-ink text-[14px] font-inter placeholder:text-ink-faint/60 focus:outline-none focus:border-mint focus:bg-mint/5 focus:shadow-[0_0_0_3px_rgb(var(--c-accent)/0.1)] transition-all duration-200 cursor-text`
   const lbl = (t: string) => <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink-dim mb-2">{t}</label>
 
   return (
@@ -90,7 +90,7 @@ export default function QuoteModal() {
             <div className="absolute inset-0 rounded-full bg-mint/20 animate-ping" style={{ animationDuration: '1.8s' }} />
             <div className="relative w-16 h-16 rounded-full bg-mint/15 border border-mint/30 flex items-center justify-center">
               <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                <path d="M5 14L11.5 20.5L23 8" stroke="#0DD9C5" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M5 14L11.5 20.5L23 8" style={{ stroke: 'rgb(var(--c-accent))' }} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </div>
           </div>
@@ -106,7 +106,7 @@ export default function QuoteModal() {
         <>
           <div className="mb-5">
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-4 h-px bg-mint" />
+              <span className="w-4 h-px bg-signal" />
               <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-mint">{u.q_tag}</span>
             </div>
             <h3 className="font-bricolage font-bold text-[24px] tracking-[-0.02em] text-ink mb-1.5">{u.q_h}</h3>
@@ -120,11 +120,11 @@ export default function QuoteModal() {
               return (
                 <div key={n} className={`flex items-center gap-2 ${n < 2 ? 'flex-1' : ''}`}>
                   <div className={`w-7 h-7 rounded-full flex items-center justify-center font-mono text-[11px] font-bold flex-shrink-0 border-2 transition-all duration-300
-                    ${done ? 'border-mint bg-mint text-bg' : active ? 'border-mint bg-mint/15 text-mint' : 'border-white/20 text-ink-faint'}`}>
+                    ${done ? 'border-signal bg-signal text-on-signal' : active ? 'border-signal bg-mint/15 text-mint' : 'border-white/20 text-ink-faint'}`}>
                     {done ? <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M1.5 6L4.5 9L10.5 3" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/></svg> : n}
                   </div>
                   <span className={`text-[12.5px] font-medium ${active || done ? 'text-ink' : 'text-ink-faint'}`}>{label}</span>
-                  {n < 2 && <div className="flex-1 h-px mx-1 transition-colors duration-300" style={{ background: done ? '#0DD9C5' : 'rgba(255,255,255,0.1)' }} />}
+                  {n < 2 && <div className="flex-1 h-px mx-1 transition-colors duration-300" style={{ background: done ? 'rgb(var(--c-accent))' : 'rgb(var(--c-overlay)/0.1)' }} />}
                 </div>
               )
             })}
@@ -143,8 +143,8 @@ export default function QuoteModal() {
                 <p className="text-[11.5px] text-ink-faint mt-1.5">{u.q_phone_hint}</p>
               </div>
               <button type="button" onClick={() => { if (step1Valid) setStep(2) }} disabled={!step1Valid}
-                className="w-full py-3.5 rounded-full bg-mint text-bg font-bold text-[15px] mt-2
-                  hover:bg-[#3BE3D2] transition-all disabled:opacity-25">
+                className="w-full py-3.5 rounded-full bg-signal text-on-signal font-bold text-[15px] mt-2
+                  hover:bg-signal-deep transition-all disabled:opacity-25">
                 {i18n.quote_next}
               </button>
             </div>
@@ -196,8 +196,8 @@ export default function QuoteModal() {
                   {i18n.quote_back}
                 </button>
                 <button type="submit" disabled={!form.business.trim() || status === 'loading'}
-                  className="flex-1 py-3 rounded-full bg-mint text-bg font-bold text-[15px]
-                    hover:bg-[#3BE3D2] transition-all disabled:opacity-25
+                  className="flex-1 py-3 rounded-full bg-signal text-on-signal font-bold text-[15px]
+                    hover:bg-signal-deep transition-all disabled:opacity-25
                     flex items-center justify-center gap-2">
                   {status === 'loading' ? (
                     <><svg className="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none">

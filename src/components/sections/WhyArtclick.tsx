@@ -20,6 +20,7 @@ export default function WhyArtcllick() {
             className="font-bricolage font-bold text-[clamp(20px,4vw,40px)] leading-[1.1] tracking-[-0.03em]"
             dangerouslySetInnerHTML={{ __html: i18n.why_h2 }}
           />
+          <p className="text-ink-dim mt-4 text-[14px] md:text-[16px] leading-[1.7] max-w-[560px]">{i18n.why_p}</p>
         </div>
 
         {/* 3 garanții — mari, bold, imediat vizibile */}
@@ -32,7 +33,7 @@ export default function WhyArtcllick() {
               key={i}
               className="group relative border border-[var(--glass-border)] rounded-2xl p-4 xs:p-5 sm:p-6 md:p-8
                 bg-[var(--glass)] hover:border-mint/40 transition-all duration-300
-                hover:bg-[#3BE3D2]"
+                hover:bg-signal-deep"
             >
               {/* Number watermark */}
               <div
@@ -50,7 +51,7 @@ export default function WhyArtcllick() {
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path
                     d="M3 8L6.5 11.5L13 5"
-                    stroke="#0DD9C5"
+                    style={{ stroke: 'rgb(var(--c-accent))' }}
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -84,12 +85,12 @@ export default function WhyArtcllick() {
                 className="font-mono text-[10.5px] text-mint uppercase tracking-[0.08em] mb-3
                 flex items-center gap-1.5"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-mint" />
+                <span className="w-1.5 h-1.5 rounded-full bg-signal" />
                 {card.label}
               </div>
-              <h4 className="font-bricolage font-semibold text-[14.5px] md:text-[16px] mb-2 leading-[1.25] text-ink">
+              <h3 className="font-bricolage font-semibold text-[14.5px] md:text-[16px] mb-2 leading-[1.25] text-ink">
                 {card.h}
-              </h4>
+              </h3>
               <p className="text-[12.5px] text-ink-dim leading-[1.6]">
                 {card.p}
               </p>

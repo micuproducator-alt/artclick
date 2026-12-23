@@ -59,14 +59,14 @@ export default function Cursor() {
       <div ref={dotRef} style={{
         position:'fixed', top:0, left:0, zIndex:9999,
         width:5, height:5, borderRadius:'50%',
-        background:'#0DD9C5',
+        background:'rgb(var(--c-accent))',
         transform:'translate(-50%,-50%)', pointerEvents:'none',
         transition:'width 0.15s, height 0.15s',
       }} />
       <div ref={ringRef} style={{
         position:'fixed', top:0, left:0, zIndex:9998,
         width:30, height:30, borderRadius:'50%',
-        border:'1.5px solid rgba(13,217,197,0.5)',
+        border:'1.5px solid rgb(var(--c-accent)/0.5)',
         transform:'translate(-50%,-50%)', pointerEvents:'none',
         transition:'width 0.4s cubic-bezier(0.16,1,0.3,1), height 0.4s cubic-bezier(0.16,1,0.3,1)',
       }} />

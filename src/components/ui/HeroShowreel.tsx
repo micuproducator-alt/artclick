@@ -57,10 +57,10 @@ export default function HeroShowreel() {
   return (
     <figure className="relative m-0">
       {/* glow behind the frame */}
-      <div aria-hidden="true" className="absolute -inset-6 rounded-[32px] bg-[radial-gradient(ellipse_at_center,rgba(13,217,197,0.16),transparent_70%)] blur-2xl" />
+      <div aria-hidden="true" className="absolute -inset-6 rounded-[32px] bg-[radial-gradient(ellipse_at_center,rgb(var(--c-accent)/0.16),transparent_70%)] blur-2xl" />
 
       <div className="relative rounded-[18px] overflow-hidden border border-white/10 bg-bg-2
-        shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)]">
+        shadow-[0_40px_100px_-30px_rgb(var(--c-shadow)/0.35)]">
         {/* window bar */}
         <div className="flex items-center gap-2 px-4 h-9 border-b border-white/[0.07] bg-white/[0.02]">
           <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
@@ -68,7 +68,7 @@ export default function HeroShowreel() {
           <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
           <span className="ml-3 font-mono text-[10.5px] text-ink-dim truncate">{i18n.ui.reel_label}</span>
           <span className="ml-auto inline-flex items-center gap-1.5 font-mono text-[10px] text-mint">
-            <span className={`w-1.5 h-1.5 rounded-full bg-mint ${playing ? 'animate-pulse' : 'opacity-50'}`} />
+            <span className={`w-1.5 h-1.5 rounded-full bg-signal ${playing ? 'animate-pulse' : 'opacity-50'}`} />
             {playing ? i18n.ui.reel_live : i18n.ui.reel_paused}
           </span>
         </div>
@@ -101,7 +101,7 @@ export default function HeroShowreel() {
         <button type="button" onClick={toggle}
           aria-label={playing ? i18n.ui.reel_pause : i18n.ui.reel_play}
           className="absolute right-3 bottom-3 w-10 h-10 rounded-full bg-bg/80 backdrop-blur border border-white/15
-            flex items-center justify-center text-ink hover:text-bg hover:bg-mint hover:border-mint transition-colors">
+            flex items-center justify-center text-ink hover:text-on-signal hover:bg-signal hover:border-signal transition-colors">
           {playing && !userPaused ? (
             <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="0.6" fill="currentColor" /><rect x="7.4" y="1.5" width="2.6" height="9" rx="0.6" fill="currentColor" /></svg>
           ) : (

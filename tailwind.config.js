@@ -11,22 +11,30 @@ export default {
       'xl':  '1400px',  // Monitoare mari / UltraWide
     },
     extend: {
+      // Pe Bune palette. Colours are CSS variables, so any section with the class "on-dark"
+      // (pine background) swaps them automatically. Every text pair is at least 7.5:1.
       colors: {
-        bg:                '#070D1A',
-        'bg-2':            '#0C1528',
-        mint:              '#0DD9C5',
-        'mint-dim':        '#0AA896',
-        violet:            '#38BDF8',
-        ink:               '#EEF4FF',
-        'ink-dim':         '#7B8EB5',
-        'ink-faint':       '#7486AE', // ≥5:1 on both backgrounds (was #3D5070, too faint)
-        'glass-border':    'rgba(13,217,197,0.12)',
-        'glass-border-hi': 'rgba(13,217,197,0.35)',
-        line:              'rgba(255,255,255,0.07)',
+        bg:                'rgb(var(--c-bg) / <alpha-value>)',
+        'bg-2':            'rgb(var(--c-bg-2) / <alpha-value>)',
+        card:              'rgb(var(--c-card) / <alpha-value>)',
+        mint:              'rgb(var(--c-accent) / <alpha-value>)',      // accent: pine on light, yellow on dark
+        'mint-dim':        'rgb(var(--c-accent) / <alpha-value>)',
+        violet:            'rgb(var(--c-accent) / <alpha-value>)',
+        ink:               'rgb(var(--c-ink) / <alpha-value>)',
+        'ink-dim':         'rgb(var(--c-ink-dim) / <alpha-value>)',
+        'ink-faint':       'rgb(var(--c-ink-dim) / <alpha-value>)',
+        white:             'rgb(var(--c-overlay) / <alpha-value>)',     // used only for translucent lines and fills
+        signal:            '#f5c542',
+        'signal-deep':     '#e0ad1f',
+        'on-signal':       '#17201d',
+        pine:              '#123a31',
+        'glass-border':    'var(--glass-border)',
+        'glass-border-hi': 'var(--glass-border-hi)',
+        line:              'var(--line)',
       },
       fontFamily: {
         bricolage: ['"Bricolage Grotesque"', 'sans-serif'],
-        inter:     ['Inter', 'sans-serif'],
+        inter:     ['Figtree', 'sans-serif'],
         mono:      ['"JetBrains Mono"', 'monospace'],
       },
     },

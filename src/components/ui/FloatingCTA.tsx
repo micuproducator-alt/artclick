@@ -19,8 +19,8 @@ export default function FloatingCTA() {
       <button
         onClick={() => openModal('quote')}
         className="flex items-center gap-2.5 px-4 py-3 md:px-5 md:py-3.5
-          bg-mint text-bg rounded-full font-semibold text-[13px] md:text-[14px]
-          shadow-[0_10px_30px_-8px_rgba(0,0,0,0.6)] hover:bg-[#3BE3D2]
+          bg-signal text-on-signal rounded-full font-semibold text-[13px] md:text-[14px]
+          shadow-[0_10px_30px_-8px_rgb(var(--c-shadow)/0.24)] hover:bg-signal-deep
           hover:-translate-y-0.5 transition-all duration-200"
       >
                 <span className="hidden sm:inline">{i18n.cta_btn}</span>

@@ -49,3 +49,19 @@ Testează după deploy: deschide site-ul de pe un IP din România (normal), apoi
 
 - Paginile `privacy-policy.html` și `terms-and-conditions.html` sunt doar în engleză. Pentru clienții din România e bine să existe și o variantă în română.
 - Blogul din `public/blog/` (în română) e în continuare redirecționat către prima pagină în `vercel.json`. Dacă vrei să-l activezi pentru SEO în România, scoate regula `/blog/:path*`.
+
+## Pagini pentru șabloane (indexabile în Google)
+
+Fiecare șablon Webflow are acum pagina lui pe artcllick.ro, în ambele limbi:
+
+| Șablon | Engleză | Română |
+|---|---|---|
+| Kensington (imobiliare) | `/templates/kensington-real-estate-website-template/` | `/ro/sabloane/sablon-site-agentie-imobiliara-kensington/` |
+| Kindcare (clinici) | `/templates/kindcare-clinic-website-template/` | `/ro/sabloane/sablon-site-clinica-medicala-kindcare/` |
+| Ardenstone (construcții) | `/templates/ardenstone-construction-website-template/` | `/ro/sabloane/sablon-site-firma-constructii-ardenstone/` |
+
+- Textele sunt în `src/i18n/templates.ts`. Fiecare pagină are titlu, descriere, `hreflang`, breadcrumb și întrebări frecvente în datele structurate.
+- Sunt legate de pe cardurile de proiecte și din footer, pe toate paginile, ca Google să le găsească.
+- `sitemap.xml` se generează automat la build, cu toate cele 8 adrese.
+- Ca să adaugi un șablon nou: adaugi un obiect în `templates.ts` (en și ro), poza în `public/projects/` și id-ul în `TEMPLATE_IDS`.
+- După deploy: trimite sitemap-ul în Google Search Console (`https://www.artcllick.ro/sitemap.xml`) și cere indexarea pentru paginile noi.
