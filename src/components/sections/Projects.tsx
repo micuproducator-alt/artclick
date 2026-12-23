@@ -82,17 +82,18 @@ function ProjectCard({ card, featured = false }: { card: WorkCard; featured?: bo
 
 function YourProjectBanner() {
   const { openModal } = useModal()
+  const { i18n } = useLang()
   return (
     <button onClick={() => openModal('quote')}
       className="group w-full text-left rounded-2xl border border-dashed border-mint/25 hover:border-mint/50
         bg-mint/[0.03] hover:bg-mint/[0.06] transition-colors duration-300
         px-6 py-6 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
-        <h3 className="font-bricolage font-semibold text-[18px] text-ink mb-1">Your project could be next</h3>
-        <p className="text-[13.5px] text-ink-dim">Tell us what you're building and get a fixed-price proposal within 24 hours.</p>
+        <h3 className="font-bricolage font-semibold text-[18px] text-ink mb-1">{i18n.ui.proj_next_h}</h3>
+        <p className="text-[13.5px] text-ink-dim">{i18n.ui.proj_next_p}</p>
       </div>
       <span className="inline-flex items-center gap-2 text-[14px] font-medium text-mint flex-shrink-0 group-hover:gap-3 transition-all">
-        Start a project <ArrowIcon />
+        {i18n.ui.proj_next_cta} <ArrowIcon />
       </span>
     </button>
   )

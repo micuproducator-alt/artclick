@@ -97,8 +97,8 @@ export default function Hero() {
 
           {/* Work showcase */}
           <button type="button" onClick={() => openModal('projects')} style={fade(0.35)}
-            aria-label={i18n.cta_projects}
             className="relative block w-full text-left pb-10 sm:pb-14 lg:pb-16 lg:pl-8">
+            <span className="sr-only">{i18n.cta_projects}</span>
             <BrowserFrame src={first.image!} alt={`${first.h} — screenshot`} url={first.url} eager />
             <div className="absolute left-0 bottom-0 w-[58%] hidden sm:block">
               <BrowserFrame src={second.image!} alt={`${second.h} — screenshot`} url={second.url} eager

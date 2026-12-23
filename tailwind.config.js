@@ -19,7 +19,7 @@ export default {
         violet:            '#38BDF8',
         ink:               '#EEF4FF',
         'ink-dim':         '#7B8EB5',
-        'ink-faint':       '#3D5070',
+        'ink-faint':       '#7486AE', // ≥5:1 on both backgrounds (was #3D5070, too faint)
         'glass-border':    'rgba(13,217,197,0.12)',
         'glass-border-hi': 'rgba(13,217,197,0.35)',
         line:              'rgba(255,255,255,0.07)',

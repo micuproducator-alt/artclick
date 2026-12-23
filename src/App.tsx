@@ -12,21 +12,24 @@ import QuoteModal from "./components/modals/QuoteModal";
 import ServicesModal from "./components/modals/ServicesModal";
 import ProcessModal from "./components/modals/ProcessModal";
 import ProjectsCarousel from "./components/modals/ProjectsCarousel";
+import Packages from "./components/sections/Packages";
+import FAQ from "./components/sections/FAQ";
+import type { Lang } from "./types";
 
 function HashHandler() {
   const { openModal } = useModal();
   useEffect(() => {
     if (window.location.hash === "#contact") {
       setTimeout(() => openModal("quote"), 700);
-      window.history.replaceState(null, "", "/");
+      window.history.replaceState(null, "", window.location.pathname);
     }
   }, [openModal]);
   return null;
 }
 
-export default function App() {
+export default function App({ lang }: { lang: Lang }) {
   return (
-    <LangProvider>
+    <LangProvider lang={lang}>
       <ModalProvider>
         <div className="bg-bg min-h-screen text-ink font-inter selection:bg-mint/20 selection:text-mint">
           <div className="grid-bg" />
@@ -35,6 +38,8 @@ export default function App() {
           <main>
             <Hero />
             <SectionTabs />
+            <Packages />
+            <FAQ />
             <CTA />
           </main>
           <Footer />

@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react'
 import { useModal } from '../../context/ModalContext'
+import { useLang } from '../../context/LangContext'
 import Modal from '../ui/Modal'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
-interface Form { lastName: string; firstName: string; email: string; phone: string; business: string; hasDescription: string; hasLogo: string; deadline: string }
-const EMPTY: Form = { lastName:'', firstName:'', email:'', phone:'', business:'', hasDescription:'', hasLogo:'', deadline:'' }
+interface Form { lastName: string; firstName: string; email: string; phone: string; business: string; hasDescription: string; hasLogo: string; deadline: string; pkg: string }
+const EMPTY: Form = { lastName:'', firstName:'', email:'', phone:'', business:'', hasDescription:'', hasLogo:'', deadline:'', pkg:'' }
 
 function RadioCard({ label, selected, onClick }: { label: string; selected: boolean; onClick: () => void }) {
   return (
@@ -30,12 +31,19 @@ function Pill({ label, selected, onClick }: { label: string; selected: boolean; 
 }
 
 export default function QuoteModal() {
-  const { open } = useModal()
+  const { open, quotePkg } = useModal()
+  const { i18n, lang } = useLang()
+  const u = i18n.ui
   const [step, setStep] = useState(1)
   const [status, setStatus] = useState<Status>('idle')
   const [form, setForm] = useState<Form>(EMPTY)
   const set = (k: keyof Form, v: string) => setForm(f => ({ ...f, [k]: v }))
   const inp = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => set(k, e.target.value)
+
+  // pre-select the package chosen on a pricing card
+  useEffect(() => {
+    if (open === 'quote' && quotePkg) setForm(f => ({ ...f, pkg: quotePkg }))
+  }, [open, quotePkg])
 
   useEffect(() => {
     if (open !== 'quote') {
@@ -61,6 +69,7 @@ export default function QuoteModal() {
           hasDescription: form.hasDescription,
           hasLogo: form.hasLogo, deadline: form.deadline,
           message: form.business, type: 'Quote request',
+          package: form.pkg, lang,
         }),
       })
       if (!res.ok) throw new Error()
@@ -85,11 +94,11 @@ export default function QuoteModal() {
               </svg>
             </div>
           </div>
-          <h3 className="font-bricolage font-bold text-[24px] text-ink mb-3">Request received!</h3>
+          <h3 className="font-bricolage font-bold text-[24px] text-ink mb-3">{u.q_ok_h}</h3>
           <p className="text-[14px] text-ink-dim leading-[1.75] max-w-[280px] mx-auto mb-6">
-            You'll receive a tailored, fixed-price proposal <strong className="text-mint">within 24 hours.</strong>
+            {u.q_ok_p1} <strong className="text-mint">{u.q_ok_p2}</strong>
           </p>
-          {['✓  Confirmation email sent', '✓  Fixed-price proposal within 24h', '✓  A personal follow-up call'].map((t, i) => (
+          {[u.q_ok_1, u.q_ok_2, u.q_ok_3].map((t, i) => (
             <div key={i} className="text-[13px] text-mint font-mono mb-1.5">{t}</div>
           ))}
         </div>
@@ -98,15 +107,15 @@ export default function QuoteModal() {
           <div className="mb-5">
             <div className="flex items-center gap-2 mb-3">
               <span className="w-4 h-px bg-mint" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-mint">free quote</span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-mint">{u.q_tag}</span>
             </div>
-            <h3 className="font-bricolage font-bold text-[24px] tracking-[-0.02em] text-ink mb-1.5">Tell us about your project</h3>
-            <p className="text-[13.5px] text-ink-dim leading-[1.6]">Answer a few quick questions and get a tailored proposal within 24 hours.</p>
+            <h3 className="font-bricolage font-bold text-[24px] tracking-[-0.02em] text-ink mb-1.5">{u.q_h}</h3>
+            <p className="text-[13.5px] text-ink-dim leading-[1.6]">{u.q_p}</p>
           </div>
 
           {/* Progress */}
           <div className="flex items-center gap-2 mb-7">
-            {[{ n: 1, label: 'About you' }, { n: 2, label: 'Your project' }].map(({ n, label }) => {
+            {[{ n: 1, label: i18n.quote_step1 }, { n: 2, label: i18n.quote_step2 }].map(({ n, label }) => {
               const done = step > n; const active = step === n
               return (
                 <div key={n} className={`flex items-center gap-2 ${n < 2 ? 'flex-1' : ''}`}>
@@ -124,59 +133,67 @@ export default function QuoteModal() {
           {step === 1 && (
             <div className="flex flex-col gap-4">
               <div className="grid grid-cols-2 gap-3">
-                <div>{lbl('First name *')}<input type="text" placeholder="Jane" autoComplete="given-name" value={form.firstName} onChange={inp('firstName')} className={inputCls}/></div>
-                <div>{lbl('Last name *')}<input type="text" placeholder="Smith" autoComplete="family-name" value={form.lastName} onChange={inp('lastName')} className={inputCls}/></div>
+                <div>{lbl(u.q_first)}<input type="text" placeholder={u.q_first_ph} autoComplete="given-name" value={form.firstName} onChange={inp('firstName')} className={inputCls}/></div>
+                <div>{lbl(u.q_last)}<input type="text" placeholder={u.q_last_ph} autoComplete="family-name" value={form.lastName} onChange={inp('lastName')} className={inputCls}/></div>
               </div>
-              <div>{lbl('Email *')}<input type="email" placeholder="jane@company.com" autoComplete="email" value={form.email} onChange={inp('email')} className={inputCls}/></div>
+              <div>{lbl(u.q_email)}<input type="email" placeholder={i18n.modal_email_ph} autoComplete="email" value={form.email} onChange={inp('email')} className={inputCls}/></div>
               <div>
-                {lbl('Phone number *')}
-                <input type="tel" placeholder="+44 7700 900000" autoComplete="tel" value={form.phone} onChange={inp('phone')} className={inputCls}/>
-                <p className="text-[11.5px] text-ink-faint mt-1.5">We'll call you within 24 hours to discuss the proposal</p>
+                {lbl(u.q_phone)}
+                <input type="tel" placeholder={u.q_phone_ph} autoComplete="tel" value={form.phone} onChange={inp('phone')} className={inputCls}/>
+                <p className="text-[11.5px] text-ink-faint mt-1.5">{u.q_phone_hint}</p>
               </div>
               <button type="button" onClick={() => { if (step1Valid) setStep(2) }} disabled={!step1Valid}
                 className="w-full py-3.5 rounded-full bg-mint text-bg font-bold text-[15px] mt-2
                   hover:bg-[#3BE3D2] transition-all disabled:opacity-25">
-                Continue →
+                {i18n.quote_next}
               </button>
             </div>
           )}
 
           {step === 2 && (
             <form onSubmit={submit} className="flex flex-col gap-5">
-              <div>{lbl('What does your business do? *')}<textarea placeholder="E.g. We're an interior design studio in London looking for a new website..." value={form.business} onChange={inp('business')} rows={3} required className={`${inputCls} resize-none`}/></div>
+              <div>{lbl(u.q_business)}<textarea placeholder={u.q_business_ph} value={form.business} onChange={inp('business')} rows={3} required className={`${inputCls} resize-none`}/></div>
               <div>
-                {lbl('Is your website copy ready?')}
+                {lbl(u.q_copy)}
                 <div className="flex flex-col gap-2">
-                  {['Yes, the copy is ready', 'Partly, I have some ideas', 'No, I need help with it'].map(opt => (
+                  {[u.q_copy_1, u.q_copy_2, u.q_copy_3].map(opt => (
                     <RadioCard key={opt} label={opt} selected={form.hasDescription === opt} onClick={() => set('hasDescription', opt)}/>
                   ))}
                 </div>
               </div>
               <div>
-                {lbl('Do you have a logo and brand colours?')}
+                {lbl(u.q_logo)}
                 <div className="flex flex-col gap-2">
-                  {['Yes, logo and colours are defined', 'I have a logo, but no colours', 'Nothing yet'].map(opt => (
+                  {[u.q_logo_1, u.q_logo_2, u.q_logo_3].map(opt => (
                     <RadioCard key={opt} label={opt} selected={form.hasLogo === opt} onClick={() => set('hasLogo', opt)}/>
                   ))}
                 </div>
               </div>
               <div>
-                {lbl('When do you need it?')}
+                {lbl(u.q_package)}
                 <div className="flex flex-wrap gap-2">
-                  {['Urgent (within 1 week)', '2–3 weeks', 'Within a month', 'No rush'].map(opt => (
+                  {[...i18n.pkg.plans.map(p => p.name), i18n.pkg.plus_h, u.q_package_none].map(opt => (
+                    <Pill key={opt} label={opt} selected={form.pkg === opt} onClick={() => set('pkg', opt)}/>
+                  ))}
+                </div>
+              </div>
+              <div>
+                {lbl(u.q_when)}
+                <div className="flex flex-wrap gap-2">
+                  {[u.q_when_1, u.q_when_2, u.q_when_3, u.q_when_4].map(opt => (
                     <Pill key={opt} label={opt} selected={form.deadline === opt} onClick={() => set('deadline', opt)}/>
                   ))}
                 </div>
               </div>
 
               {status === 'error' && (
-                <p className="text-[12.5px] text-red-400 text-center">Something went wrong. Please try again.</p>
+                <p className="text-[12.5px] text-red-400 text-center">{u.form_error}</p>
               )}
 
               <div className="flex gap-3 pt-1">
                 <button type="button" onClick={() => setStep(1)}
                   className="px-5 py-3 rounded-full border-2 border-white/15 text-ink-dim text-[13.5px] hover:border-white/30 hover:text-ink transition-all flex-shrink-0">
-                  ← Back
+                  {i18n.quote_back}
                 </button>
                 <button type="submit" disabled={!form.business.trim() || status === 'loading'}
                   className="flex-1 py-3 rounded-full bg-mint text-bg font-bold text-[15px]
@@ -185,11 +202,11 @@ export default function QuoteModal() {
                   {status === 'loading' ? (
                     <><svg className="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none">
                       <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeDasharray="31.4" strokeDashoffset="10" strokeLinecap="round"/>
-                    </svg>Sending...</>
-                  ) : 'Send request →'}
+                    </svg>{u.form_sending}</>
+                  ) : u.q_send}
                 </button>
               </div>
-              <p className="text-center text-[11.5px] text-ink-faint">No spam · Guaranteed reply within 24h</p>
+              <p className="text-center text-[11.5px] text-ink-faint">{u.q_nospam}</p>
             </form>
           )}
         </>

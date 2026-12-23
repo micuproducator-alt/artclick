@@ -56,6 +56,10 @@ export default function Footer() {
     { label: i18n.nav_projects, action: () => openModal("projects") },
     { label: i18n.nav_process, action: () => openModal("process") },
   ];
+  const anchorLinks = [
+    { label: i18n.ui.footer_pricing, href: "#pricing" },
+    { label: i18n.nav_faq, href: "#faq" },
+  ];
 
   return (
     <footer className="relative z-10 bg-bg-2 border-t border-[var(--line)]">
@@ -123,9 +127,9 @@ export default function Footer() {
 
           {/* ── Contact ── */}
           <div className="flex flex-col gap-4">
-            <h4 className="font-mono text-[10px] xs:text-[10.5px] uppercase tracking-[0.12em] text-ink-faint">
+            <p className="font-mono text-[10px] xs:text-[10.5px] uppercase tracking-[0.12em] text-ink-faint">
               {i18n.footer_contact_title}
-            </h4>
+            </p>
             <ul className="flex flex-col gap-2 xs:gap-3">
               <li>
                 <a
@@ -157,9 +161,9 @@ export default function Footer() {
 
           {/* ── Navigation ── */}
           <div className="flex flex-col gap-4">
-            <h4 className="font-mono text-[10px] xs:text-[10.5px] uppercase tracking-[0.12em] text-ink-faint">
+            <p className="font-mono text-[10px] xs:text-[10.5px] uppercase tracking-[0.12em] text-ink-faint">
               {i18n.footer_links_title}
-            </h4>
+            </p>
             <ul className="flex flex-col gap-2 xs:gap-3">
               {navLinks.map((link) => (
                 <li key={link.label}>
@@ -172,14 +176,24 @@ export default function Footer() {
                   </button>
                 </li>
               ))}
+            {anchorLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="text-[11.5px] xs:text-[13px] text-ink-dim hover:text-ink transition-colors font-inter leading-tight"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* ── Social ── */}
           <div className="flex flex-col gap-4">
-            <h4 className="font-mono text-[10px] xs:text-[10.5px] uppercase tracking-[0.12em] text-ink-faint">
-              {SOCIAL_LINKS.length ? i18n.footer_social_title : "Track record"}
-            </h4>
+            <p className="font-mono text-[10px] xs:text-[10.5px] uppercase tracking-[0.12em] text-ink-faint">
+              {SOCIAL_LINKS.length ? i18n.footer_social_title : i18n.ui.footer_track}
+            </p>
             <div className={SOCIAL_LINKS.length ? "flex gap-2.5" : "hidden"}>
               {SOCIAL_LINKS.map((s) => (
                 <a
@@ -202,7 +216,7 @@ export default function Footer() {
                 {i18n.work_cards.length}
               </div>
               <div className="text-[12px] text-ink-faint mt-1">
-                live projects & templates
+                {i18n.ui.footer_live}
               </div>
             </div>
           </div>
@@ -221,14 +235,14 @@ export default function Footer() {
               href="/terms-and-conditions.html"
               className="hover:text-mint transition-colors"
             >
-              Terms
+              {i18n.ui.footer_terms}
             </a>{" "}
             ·{" "}
             <a
               href="/privacy-policy.html"
               className="hover:text-mint transition-colors"
             >
-              Privacy
+              {i18n.ui.footer_privacy}
             </a>
           </span>
           <div className="flex items-center gap-3 xs:gap-4">

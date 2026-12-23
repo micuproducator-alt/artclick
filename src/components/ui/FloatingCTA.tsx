@@ -24,7 +24,7 @@ export default function FloatingCTA() {
           hover:-translate-y-0.5 transition-all duration-200"
       >
                 <span className="hidden sm:inline">{i18n.cta_btn}</span>
-        <span className="sm:hidden">Contact</span>
+        <span className="sm:hidden">{i18n.ui.float_contact}</span>
       </button>
     </div>
   )

@@ -1,3 +1,4 @@
+import { useLang } from '../../context/LangContext'
 import { type ReactNode } from 'react'
 import { useModal } from '../../context/ModalContext'
 
@@ -9,6 +10,7 @@ interface ModalProps {
 
 export default function Modal({ isOpen, children, wide = false }: ModalProps) {
   const { closeModal } = useModal()
+  const { i18n } = useLang()
 
   return (
     <div
@@ -47,7 +49,7 @@ export default function Modal({ isOpen, children, wide = false }: ModalProps) {
         {/* Close button */}
         <button
           onClick={closeModal}
-          aria-label="Close"
+          aria-label={i18n.ui.close}
           className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center
             border border-white/15 bg-white/6 text-ink-faint text-[20px] leading-none
             hover:bg-white/12 hover:text-ink hover:rotate-90

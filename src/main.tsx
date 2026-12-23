@@ -2,11 +2,14 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App'
+import type { Lang } from './types'
 
+const lang: Lang = window.location.pathname.startsWith('/ro') ? 'ro' : 'en'
+document.documentElement.lang = lang
 const container = document.getElementById('root')!
 const app = (
   <StrictMode>
-    <App />
+    <App lang={lang} />
   </StrictMode>
 )
 

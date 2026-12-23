@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { useLang } from "../../context/LangContext";
+import { useLang, rememberLang } from "../../context/LangContext";
 import { useModal } from "../../context/ModalContext";
 
 export default function Header() {
-  const { i18n } = useLang();
+  const { i18n, lang, altHref } = useLang();
+  const otherLang = lang === "ro" ? "en" : "ro";
+  const homeHref = lang === "ro" ? "/ro/" : "/";
   const { openModal } = useModal();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -23,6 +25,11 @@ export default function Header() {
       },
     },
     {
+      label: i18n.nav_pricing,
+      href: "#pricing",
+      action: () => setMenuOpen(false),
+    },
+    {
       label: i18n.nav_process,
       action: () => {
         openModal("process");
@@ -39,26 +46,47 @@ export default function Header() {
       >
         <div className="wrap flex items-center justify-between">
           {/* Logo */}
-          <a href="/" aria-label="Artcllick home" className="font-bricolage font-bold text-[19px] flex items-center gap-2 text-ink">
+          <a href={homeHref} aria-label={i18n.ui.home_label} className="font-bricolage font-bold text-[19px] flex items-center gap-2 text-ink">
             <span className="w-[7px] h-[7px] rounded-full bg-mint" />
             Artcllick
           </a>
 
           {/* Desktop nav */}
           <nav className="hidden sm:flex items-center gap-8">
-            {navItems.map((item) => (
-              <button
-                key={item.label}
-                onClick={item.action}
-                className="text-sm text-ink-dim hover:text-mint transition-colors
+            {navItems.map((item) =>
+              "href" in item ? (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="text-sm text-ink-dim hover:text-mint transition-colors font-inter font-medium"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <button
+                  key={item.label}
+                  onClick={item.action}
+                  className="text-sm text-ink-dim hover:text-mint transition-colors
                   bg-transparent border-none font-inter font-medium"
-              >
-                {item.label}
-              </button>
-            ))}
+                >
+                  {item.label}
+                </button>
+              ),
+            )}
           </nav>
 
           <div className="hidden sm:flex items-center gap-3">
+            <a
+              href={altHref}
+              hrefLang={otherLang}
+              lang={otherLang}
+              onClick={() => rememberLang(otherLang)}
+              aria-label={`${i18n.ui.lang_switch}, ${i18n.ui.lang_switch_label}`}
+              title={i18n.ui.lang_switch_label}
+              className="h-9 min-w-[44px] px-3 inline-flex items-center justify-center rounded-full border border-white/15 text-[12.5px] font-mono text-ink-dim hover:text-mint hover:border-mint/50 transition-colors"
+            >
+              {i18n.ui.lang_switch}
+            </a>
             <button
               onClick={() => openModal("contact")}
               className="px-5 py-2.5 rounded-full bg-mint text-bg text-[13.5px] font-semibold
@@ -70,8 +98,21 @@ export default function Header() {
 
           {/* Mobile */}
           <div className="flex sm:hidden items-center gap-2">
+            <a
+              href={altHref}
+              hrefLang={otherLang}
+              lang={otherLang}
+              onClick={() => rememberLang(otherLang)}
+              aria-label={`${i18n.ui.lang_switch}, ${i18n.ui.lang_switch_label}`}
+              title={i18n.ui.lang_switch_label}
+              className="h-9 min-w-[44px] px-3 inline-flex items-center justify-center rounded-full border border-white/15 text-[12.5px] font-mono text-ink-dim"
+            >
+              {i18n.ui.lang_switch}
+            </a>
             <button
               onClick={() => setMenuOpen((o) => !o)}
+              aria-label={menuOpen ? i18n.ui.menu_close : i18n.ui.menu_open}
+              aria-expanded={menuOpen}
               className="w-9 h-9 flex flex-col items-center justify-center gap-1.5
                 rounded-full border border-[var(--glass-border)] bg-[var(--glass)]"
             >
@@ -106,16 +147,28 @@ export default function Header() {
         ${menuOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-4 pointer-events-none"}`}
       >
         <nav className="flex flex-col gap-1 mb-5">
-          {navItems.map((item) => (
-            <button
-              key={item.label}
-              onClick={item.action}
-              className="text-left py-3 px-4 text-[15px] text-ink-dim hover:text-mint hover:bg-mint/5
+          {navItems.map((item) =>
+            "href" in item ? (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={item.action}
+                className="text-left py-3 px-4 text-[15px] text-ink-dim hover:text-mint hover:bg-mint/5
+                rounded-xl transition-all font-inter"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <button
+                key={item.label}
+                onClick={item.action}
+                className="text-left py-3 px-4 text-[15px] text-ink-dim hover:text-mint hover:bg-mint/5
                 rounded-xl transition-all bg-transparent border-none font-inter"
-            >
-              {item.label}
-            </button>
-          ))}
+              >
+                {item.label}
+              </button>
+            ),
+          )}
         </nav>
         <button
           onClick={() => {

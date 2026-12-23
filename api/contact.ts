@@ -2,6 +2,34 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 
 const RESEND_API = "https://api.resend.com/emails";
 
+// Escapes user input before it is placed in the email HTML.
+function esc(v: unknown) {
+  return String(v ?? "")
+    .slice(0, 5000)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+// Texts of the confirmation email sent to the visitor, in the language of the page they used.
+const CLIENT_TXT = {
+  en: {
+    subject: "We've received your message, we'll reply within 24h ✓",
+    h: (n: string) => `Thanks, ${n}! We've received your message ✓`,
+    p: "Thank you for contacting Artcllick. We'll get back to you",
+    within: " within 24 hours.",
+    yours: "Your message",
+    urgent: "Have an urgent question?",
+  },
+  ro: {
+    subject: "Am primit mesajul tău, îți răspundem în 24h ✓",
+    h: (n: string) => `Mulțumim, ${n}! Am primit mesajul tău ✓`,
+    p: "Mulțumim că ai contactat Artcllick. Îți răspundem",
+    within: " în cel mult 24 de ore.",
+    yours: "Mesajul tău",
+    urgent: "Ai o întrebare urgentă?",
+  },
+};
+
 function row(label: string, value: string) {
   if (!value || value === "—") return "";
   return `
@@ -52,6 +80,8 @@ function ownerEmail(d: Record<string, string>) {
         ${row("Descriere gata?", d.hasDescription || "—")}
         ${row("Logo + culori?", d.hasLogo || "—")}
         ${row("Termen dorit", d.deadline || "—")}
+        ${row("Pachet", d.package || "—")}
+        ${row("Limba paginii", d.lang === "ro" ? "Română" : "Engleză")}
         ${row("Mesaj", d.message || "—")}
       </table>
       <div style="margin-top:32px;padding-top:28px;border-top:1px solid rgba(255,255,255,0.06);display:flex;gap:12px;flex-wrap:wrap">
@@ -77,6 +107,7 @@ function ownerEmail(d: Record<string, string>) {
 }
 
 function clientEmail(d: Record<string, string>) {
+  const T = d.lang === "ro" ? CLIENT_TXT.ro : CLIENT_TXT.en;
   const firstName = (d.name || "").split(" ")[0] || d.name;
   return `<!DOCTYPE html><html><head><meta charset="UTF-8"/></head>
 <body style="margin:0;padding:0;background:#070D1A;font-family:Inter,Arial,sans-serif;">
@@ -89,11 +120,11 @@ function clientEmail(d: Record<string, string>) {
     <div style="height:2px;background:linear-gradient(90deg,transparent 0%,#0DD9C5 40%,#38BDF8 70%,transparent 100%)"></div>
     <div style="padding:36px">
       <h1 style="font-size:24px;font-weight:800;color:#EEF4FF;margin:0 0 14px;letter-spacing:-.02em">
-        Thanks, ${firstName}! We've received your message ✓
+        ${T.h(firstName)}
       </h1>
       <p style="font-size:15px;color:#7B8EB5;margin:0 0 28px;line-height:1.75">
-        Thank you for contacting Artcllick. We'll get back to you
-        <strong style="color:#0DD9C5"> within 24 hours.</strong>
+        ${T.p}
+        <strong style="color:#0DD9C5">${T.within}</strong>
       </p>
       ${
         d.message
@@ -101,13 +132,13 @@ function clientEmail(d: Record<string, string>) {
       <div style="background:rgba(13,217,197,0.06);border:1px solid rgba(13,217,197,0.15);
         border-radius:12px;padding:22px;margin-bottom:28px">
         <p style="font-family:monospace;font-size:10.5px;color:#0DD9C5;text-transform:uppercase;
-          letter-spacing:.1em;margin:0 0 12px;font-weight:700">Your message</p>
+          letter-spacing:.1em;margin:0 0 12px;font-weight:700">${T.yours}</p>
         <p style="font-size:13.5px;color:#7B8EB5;margin:0;line-height:1.6">${d.message}</p>
       </div>`
           : ""
       }
       <div style="padding-top:24px;border-top:1px solid rgba(255,255,255,0.06)">
-        <p style="font-size:13px;color:#7B8EB5;margin:0 0 8px">Have an urgent question?</p>
+        <p style="font-size:13px;color:#7B8EB5;margin:0 0 8px">${T.urgent}</p>
         <a href="mailto:artclickon@outlook.com" style="color:#0DD9C5;font-size:14px;
           text-decoration:none;font-weight:600">artclickon@outlook.com</a>
       </div>
@@ -127,8 +158,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST")
     return res.status(405).json({ error: "Method not allowed" });
 
-  const d: Record<string, string> = req.body ?? {};
-  if (!d.name || !d.email)
+  const raw: Record<string, unknown> = req.body ?? {};
+  const d: Record<string, string> = {};
+  for (const [k, v] of Object.entries(raw)) d[k] = esc(v);
+  if (!d.name || !d.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(raw.email)))
     return res.status(400).json({ error: "Missing fields" });
 
   const KEY = process.env.RESEND_API_KEY;
@@ -174,7 +207,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         body: JSON.stringify({
           from: `Artcllick <${FROM}>`,
           to: [d.email],
-          subject: `We've received your message, we'll reply within 24h ✓`,
+          subject: d.lang === "ro" ? CLIENT_TXT.ro.subject : CLIENT_TXT.en.subject,
           html: clientEmail(d),
         }),
       });

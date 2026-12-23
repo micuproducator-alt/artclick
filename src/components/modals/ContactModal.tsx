@@ -4,7 +4,7 @@ import { useModal } from '../../context/ModalContext'
 import Modal from '../ui/Modal'
 
 export default function ContactModal() {
-  const { i18n } = useLang()
+  const { i18n, lang } = useLang()
   const { open } = useModal()
   const [sent, setSent] = useState(false)
   const [error, setError] = useState(false)
@@ -23,7 +23,7 @@ export default function ContactModal() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: form.name, email: form.email, message: form.msg, type: 'Quick contact' }),
+        body: JSON.stringify({ name: form.name, email: form.email, message: form.msg, type: 'Quick contact', lang }),
       })
       if (!res.ok) throw new Error()
       setSent(true)
@@ -66,7 +66,7 @@ export default function ContactModal() {
                 value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} className={inputCls}/>
             </div>
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink-dim mb-2">Email</label>
+              <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink-dim mb-2">{i18n.ui.form_email}</label>
               <input type="email" required placeholder={i18n.modal_email_ph}
                 value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} className={inputCls}/>
             </div>
@@ -78,7 +78,7 @@ export default function ContactModal() {
             </div>
             {error && (
               <p className="text-[12.5px] text-red-400 text-center">
-                Something went wrong. Please try again.
+                {i18n.ui.form_error}
               </p>
             )}
             <button type="submit" disabled={loading}
@@ -88,7 +88,7 @@ export default function ContactModal() {
               {loading ? (
                 <><svg className="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeDasharray="31.4" strokeDashoffset="10" strokeLinecap="round"/>
-                </svg>Sending...</>
+                </svg>{i18n.ui.form_sending}</>
               ) : i18n.modal_submit}
             </button>
           </form>

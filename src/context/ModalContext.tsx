@@ -6,15 +6,25 @@ interface ModalContextValue {
   open: ModalType
   openModal: (m: ModalType) => void
   closeModal: () => void
+  /** Package chosen on a pricing card, pre-selected in the quote form */
+  quotePkg: string
+  openQuote: (pkg?: string) => void
 }
 
 const ModalContext = createContext<ModalContextValue | null>(null)
 
 export function ModalProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState<ModalType>(null)
+  const [quotePkg, setQuotePkg] = useState('')
 
   const openModal = (m: ModalType) => {
+    setQuotePkg('')
     setOpen(m)
+    document.body.style.overflow = 'hidden'
+  }
+  const openQuote = (pkg = '') => {
+    setQuotePkg(pkg)
+    setOpen('quote')
     document.body.style.overflow = 'hidden'
   }
   const closeModal = () => {
@@ -29,7 +39,7 @@ export function ModalProvider({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <ModalContext.Provider value={{ open, openModal, closeModal }}>
+    <ModalContext.Provider value={{ open, openModal, closeModal, quotePkg, openQuote }}>
       {children}
     </ModalContext.Provider>
   )

@@ -68,19 +68,20 @@ export default function ProjectsCarousel() {
         <div className="flex gap-2">
           {i18n.proj_items.map((_, i) => (
             <button key={i} onClick={() => goTo(i)}
+              aria-label={`${i + 1} / ${i18n.proj_items.length}`} aria-current={i === current}
               className={`rounded-full transition-all duration-300
                 ${i === current ? 'w-[22px] h-[7px] bg-mint' : 'w-[7px] h-[7px] bg-[var(--glass-border-hi)]'}`}
             />
           ))}
         </div>
         <div className="flex gap-2.5">
-          <button onClick={() => goTo(current - 1)}
+          <button onClick={() => goTo(current - 1)} aria-label="←"
             className="w-[46px] h-[46px] rounded-full border border-[var(--glass-border-hi)]
               bg-white/[0.06] flex items-center justify-center text-ink
               hover:bg-mint hover:border-mint hover:text-bg transition-all duration-200">
             <PrevIcon />
           </button>
-          <button onClick={() => goTo(current + 1)}
+          <button onClick={() => goTo(current + 1)} aria-label="→"
             className="w-[46px] h-[46px] rounded-full border border-[var(--glass-border-hi)]
               bg-white/[0.06] flex items-center justify-center text-ink
               hover:bg-mint hover:border-mint hover:text-bg transition-all duration-200">

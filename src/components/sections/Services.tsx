@@ -13,7 +13,6 @@ const ICONS = [
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>,
 ]
 
-const TIMES = ['from €299', 'from €599', 'custom quote', 'from €49', 'custom quote', 'from €149']
 
 export default function Services() {
   const { i18n } = useLang()
@@ -59,7 +58,7 @@ export default function Services() {
               {/* Time badge */}
               <div className="hidden sm:flex items-center text-[12.5px] font-medium text-ink-dim
                 px-3 py-1 rounded-full border border-white/10 flex-shrink-0">
-                {TIMES[i]}
+                {item.price}
               </div>
 
               {/* CTA */}
@@ -68,7 +67,7 @@ export default function Services() {
                 className="flex-shrink-0 flex items-center gap-1.5 text-[13px] text-mint font-medium
                   opacity-0 group-hover:opacity-100 transition-all duration-200
                   -translate-x-2 group-hover:translate-x-0">
-                Get a quote
+                {i18n.ui.svc_get_quote}
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                   <path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
                 </svg>
@@ -80,11 +79,11 @@ export default function Services() {
         {/* Quick CTA */}
         <div className="mt-6 flex items-center justify-between flex-wrap gap-4">
           <p className="text-[13px] text-ink-faint">
-            Not sure which service you need?
+            {i18n.ui.svc_not_sure}
           </p>
           <button onClick={() => openModal('quote')}
             className="text-[13px] text-mint font-medium hover:underline">
-            Tell us about your project →
+            {i18n.ui.svc_tell_us}
           </button>
         </div>
       </div>

@@ -14,10 +14,10 @@ export default function SectionTabs() {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const tabs = [
-    { label: i18n.nav_projects, icon: "◈", sub: `${i18n.work_cards.length} live projects` },
-    { label: i18n.nav_services, icon: "⬚", sub: `${i18n.svc_bento.length} services` },
-    { label: i18n.nav_why ?? "Why us", icon: "✦", sub: "3 guarantees" },
-    { label: i18n.nav_process, icon: "→", sub: `${i18n.proc_steps_ext.length} steps` },
+    { label: i18n.nav_projects, icon: "◈", sub: i18n.ui.tabs_projects_sub.replace("{n}", String(i18n.work_cards.length)) },
+    { label: i18n.nav_services, icon: "⬚", sub: i18n.ui.tabs_services_sub.replace("{n}", String(i18n.svc_bento.length)) },
+    { label: i18n.nav_why ?? "Why us", icon: "✦", sub: i18n.ui.tabs_why_sub },
+    { label: i18n.nav_process, icon: "→", sub: i18n.ui.tabs_process_sub.replace("{n}", String(i18n.proc_steps_ext.length)) },
   ];
 
   const panels = [<Projects />, <Services />, <WhyArtcllick />, <Process />];

@@ -7,6 +7,7 @@ export interface SvcItem {
 export interface SvcBentoItem {
   h: string;
   p: string;
+  price?: string;
 }
 
 export interface ProcStep {
@@ -70,7 +71,65 @@ export interface ModalOpts {
   projects: boolean;
 }
 
-export type Lang = "en";
+export type Lang = "en" | "ro";
+
+export interface PkgPlan {
+  key: string;
+  name: string;
+  tagline: string;
+  fit: string;
+  desc: string;
+  price: string;
+  from?: boolean;
+  note: string;
+  delivery: string;
+  maintenance: string;
+  plus?: string;
+  items: string[];
+  cta: string;
+  featured?: boolean;
+}
+
+export interface PkgData {
+  tag: string;
+  h2: string;
+  p: string;
+  popular: string;
+  fit_label: string;
+  includes_label: string;
+  delivery_label: string;
+  maint_label: string;
+  from_label: string;
+  plans: PkgPlan[];
+  details: { h: string; items: string[]; negative?: boolean }[];
+  after_h: string;
+  after: { k: string; v: string }[];
+  plus_h: string;
+  plus_lead: string;
+  plus_p: string;
+  plus_price: string;
+  plus_unit: string;
+  plus_note: string;
+  plus_items: string[];
+  plus_cta: string;
+  upgrade_note: string;
+}
+
+export interface FaqData {
+  tag: string;
+  h2: string;
+  p: string;
+  items: { q: string; a: string }[];
+}
+
+export interface MetaData {
+  title: string;
+  description: string;
+  og_title: string;
+  og_description: string;
+  og_locale: string;
+  og_image_alt: string;
+}
 
 export interface I18nData {
   nav_services: string;
@@ -191,4 +250,29 @@ export interface I18nData {
   proj_tag: string;
   proj_h3: string;
   proj_items: ProjItem[];
+  // new: pricing, faq, meta, interface strings
+  nav_pricing: string;
+  nav_faq: string;
+  pkg: PkgData;
+  faq: FaqData;
+  meta: MetaData;
+  ui: Record<UiKey, string>;
 }
+
+export type UiKey =
+  | "home_label" | "lang_switch" | "lang_switch_label" | "menu_open" | "menu_close"
+  | "tabs_projects_sub" | "tabs_services_sub" | "tabs_why_sub" | "tabs_process_sub"
+  | "svc_get_quote" | "svc_not_sure" | "svc_tell_us"
+  | "cta_trust_1" | "cta_trust_2" | "cta_trust_3"
+  | "proj_next_h" | "proj_next_p" | "proj_next_cta"
+  | "footer_track" | "footer_live" | "footer_terms" | "footer_privacy" | "footer_pricing"
+  | "float_contact" | "close"
+  | "form_email" | "form_sending" | "form_error"
+  | "q_ok_h" | "q_ok_p1" | "q_ok_p2" | "q_ok_1" | "q_ok_2" | "q_ok_3"
+  | "q_tag" | "q_h" | "q_p" | "q_first" | "q_first_ph" | "q_last" | "q_last_ph"
+  | "q_email" | "q_phone" | "q_phone_ph" | "q_phone_hint"
+  | "q_business" | "q_business_ph" | "q_copy" | "q_copy_1" | "q_copy_2" | "q_copy_3"
+  | "q_logo" | "q_logo_1" | "q_logo_2" | "q_logo_3"
+  | "q_when" | "q_when_1" | "q_when_2" | "q_when_3" | "q_when_4"
+  | "q_package" | "q_package_none"
+  | "q_send" | "q_nospam";
