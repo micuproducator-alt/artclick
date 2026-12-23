@@ -17,7 +17,9 @@ import FAQ from "./components/sections/FAQ";
 import Intro from "./components/sections/Intro";
 import type { Lang } from "./types";
 import TemplatePage from "./components/sections/TemplatePage";
-import { templatePath, type TemplateId } from "./i18n/templates";
+import ServicePage from "./components/sections/ServicePage";
+import { ArticlePage, BlogIndex, BlogTeaser } from "./components/sections/BlogPages";
+import { altHref as altFor, type Route } from "./routes";
 
 function HashHandler() {
   const { openModal } = useModal();
@@ -30,26 +32,27 @@ function HashHandler() {
   return null;
 }
 
-export default function App({ lang, page }: { lang: Lang; page?: TemplateId }) {
-  const other: Lang = lang === "ro" ? "en" : "ro";
-  const altHref = page ? templatePath(other, page) : undefined;
+export default function App({ lang, route }: { lang: Lang; route: Route }) {
   return (
-    <LangProvider lang={lang} altHref={altHref}>
+    <LangProvider lang={lang} altHref={altFor(lang, route)}>
       <ModalProvider>
         <div className="bg-bg min-h-screen text-ink font-inter selection:bg-mint/20 selection:text-mint">
           <div className="grid-bg" />
           <HashHandler />
           <Header />
           <main>
-            {page ? (
-              <TemplatePage id={page} />
-            ) : (
+            {route.kind === "template" && <TemplatePage id={route.id} />}
+            {route.kind === "service" && <ServicePage id={route.id} />}
+            {route.kind === "blog" && <BlogIndex />}
+            {route.kind === "article" && <ArticlePage slug={route.slug} />}
+            {route.kind === "home" && (
               <>
                 <Hero />
                 <Intro />
                 <SectionTabs />
                 <Packages />
                 <FAQ />
+                {lang === "ro" && <BlogTeaser />}
               </>
             )}
             <CTA />

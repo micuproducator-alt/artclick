@@ -115,6 +115,32 @@
   .faq-body > div { overflow: hidden; }
 }
 
+/* ── Blog articles ── */
+@layer components {
+  .art-lead { font-size: 1.1875rem; line-height: 1.7; color: rgb(var(--c-ink)); font-weight: 500; }
+  .art-toc { margin: 2rem 0 2.5rem; padding: 1.25rem 1.5rem; border-radius: 16px; background: rgb(var(--c-card)); border: 1px solid var(--glass-border); }
+  .art-toc ol { list-style: decimal; padding-left: 1.25rem; display: grid; gap: .35rem; font-size: .9375rem; }
+  .art-toc a { color: rgb(var(--c-accent)); text-decoration: underline; text-underline-offset: 3px; }
+  .art-body { font-size: 1.0625rem; line-height: 1.78; color: rgb(var(--c-ink)); }
+  .art-body h2 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); line-height: 1.15; letter-spacing: -.02em; margin: 2.75rem 0 1rem; scroll-margin-top: 110px; }
+  .art-body h3 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 650; font-size: 1.25rem; margin: 1.75rem 0 .5rem; }
+  .art-body p { margin: 0 0 1.1rem; }
+  .art-body ul, .art-body ol { margin: 0 0 1.25rem; padding-left: 1.35rem; display: grid; gap: .5rem; }
+  .art-body ul { list-style: disc; } .art-body ol { list-style: decimal; }
+  .art-body li::marker { color: rgb(var(--c-accent)); }
+  .art-body a, .art-sources a { color: rgb(var(--c-accent)); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+  .art-note { margin: 1.5rem 0; padding: 1.1rem 1.35rem; border-radius: 14px; background: rgb(245 197 66 / 0.18); border-left: 4px solid #e0ad1f; }
+  .art-table { overflow-x: auto; margin: 1.25rem 0 1.75rem; border-radius: 14px; border: 1px solid var(--glass-border); background: rgb(var(--c-card)); }
+  .art-table table { width: 100%; border-collapse: collapse; font-size: .9375rem; min-width: 520px; }
+  .art-table th, .art-table td { text-align: left; padding: .75rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .art-table thead th { background: #123a31; color: #fff; font-weight: 700; }
+  .art-table tbody th { font-weight: 600; }
+  .art-faq { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .art-faq h3 { margin: 0 0 .35rem; font-size: 1.125rem; }
+  .art-faq p { margin: 0; color: rgb(var(--c-ink-dim)); }
+  .art-sources { list-style: disc; padding-left: 1.25rem; display: grid; gap: .4rem; font-size: .9375rem; }
+}
+
 /* ── Capsule navbar (from the Pe Bune design) ── */
 @layer components {
   .capsule {

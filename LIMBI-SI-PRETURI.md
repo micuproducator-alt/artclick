@@ -65,3 +65,17 @@ Fiecare șablon Webflow are acum pagina lui pe artcllick.ro, în ambele limbi:
 - `sitemap.xml` se generează automat la build, cu toate cele 8 adrese.
 - Ca să adaugi un șablon nou: adaugi un obiect în `templates.ts` (en și ro), poza în `public/projects/` și id-ul în `TEMPLATE_IDS`.
 - După deploy: trimite sitemap-ul în Google Search Console (`https://www.artcllick.ro/sitemap.xml`) și cere indexarea pentru paginile noi.
+
+## Blog și pagini de servicii
+
+- **Blogul** e acum parte din site, cu același design, și se generează la build în `dist/blog/`. Articolele vechi și-au păstrat adresele (de exemplu `/blog/cat-costa-un-site-in-romania-2026.html`), deci Google le regăsește. Regula care trimitea `/blog/` spre prima pagină a fost scoasă din `vercel.json`.
+- Articolele sunt în `src/i18n/blogA.ts` (cele 3 actualizate) și `src/i18n/blogB.ts` (cele noi). Un articol nou = un obiect nou în listă; apare automat în blog, în sitemap și pe prima pagină în română.
+- Fișierele vechi din `public/blog/` nu mai sunt folosite: la build sunt suprascrise de versiunile noi. Le poți șterge.
+- **Pagini de servicii**, în română și engleză:
+  - `/ro/servicii/creare-site-de-prezentare/` · `/services/website-design/`
+  - `/ro/servicii/creare-magazin-online/` · `/services/online-store-development/`
+  - `/ro/servicii/optimizare-seo-google/` · `/services/seo-google/`
+  Textele sunt în `src/i18n/services.ts`.
+- Toate paginile au titlu (sub 70 de caractere), descriere (sub 160), un singur H1, date structurate (articol, serviciu, breadcrumb, întrebări frecvente) și linkuri interne verificate automat.
+- Paginile se generează pe baza listei din `src/routes.ts`. Sitemap-ul are acum 23 de adrese.
+- **Intervalele de preț de piață** din articolul despre costuri sunt orientative. Ajustează-le dacă vezi altceva în ofertele din zona ta.

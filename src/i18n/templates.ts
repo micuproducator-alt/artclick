@@ -54,8 +54,8 @@ const T: Record<Lang, Record<TemplateId, TemplateContent>> = {
   en: {
     kensington: {
       slug: 'templates/kensington-real-estate-website-template',
-      title: 'Kensington | Real Estate Agency Website Template for Webflow · Artcllick',
-      description: 'Kensington is a premium Webflow template for real estate agencies: CMS property listings with sale/rent filter, property pages, agents, testimonials and enquiry forms. Available on the Webflow Marketplace.',
+      title: 'Kensington: Real Estate Agency Website Template (Webflow)',
+      description: 'Premium Webflow template for real estate agencies: CMS listings with a sale/rent filter, property pages, agents, reviews and enquiry forms.',
       breadcrumb: 'Kensington: real estate template',
       eyebrow: 'Webflow template · Real estate',
       h1: 'Kensington: a real estate agency website template for Webflow',
@@ -102,8 +102,8 @@ const T: Record<Lang, Record<TemplateId, TemplateContent>> = {
     },
     kindcare: {
       slug: 'templates/kindcare-clinic-website-template',
-      title: 'Kindcare | Clinic & Medical Practice Website Template for Webflow · Artcllick',
-      description: 'Kindcare is a modern Webflow template for private clinics and medical practices: specialties, doctor profiles, check-up packages, patient reviews, FAQ and online appointment booking.',
+      title: 'Kindcare: Clinic & Medical Practice Website Template (Webflow)',
+      description: 'Modern Webflow template for private clinics and medical practices: specialties, doctors, check-up packages, FAQ and online appointments.',
       breadcrumb: 'Kindcare: clinic template',
       eyebrow: 'Webflow template · Healthcare',
       h1: 'Kindcare: a clinic and medical practice website template for Webflow',
@@ -149,8 +149,8 @@ const T: Record<Lang, Record<TemplateId, TemplateContent>> = {
     },
     ardenstone: {
       slug: 'templates/ardenstone-construction-website-template',
-      title: 'Ardenstone | Construction & Home Builder Website Template for Webflow · Artcllick',
-      description: 'Ardenstone is a premium Webflow template for construction companies, home builders and renovation firms: services, project portfolio with before/after, build process, reviews, journal and quote requests.',
+      title: 'Ardenstone: Construction Company Website Template (Webflow)',
+      description: 'Premium Webflow template for builders and renovation firms: services, projects with before/after, process, reviews and quote requests.',
       breadcrumb: 'Ardenstone: construction template',
       eyebrow: 'Webflow template · Construction',
       h1: 'Ardenstone: a construction company and home builder website template for Webflow',
@@ -198,8 +198,8 @@ const T: Record<Lang, Record<TemplateId, TemplateContent>> = {
   ro: {
     kensington: {
       slug: 'ro/sabloane/sablon-site-agentie-imobiliara-kensington',
-      title: 'Kensington | Șablon de site pentru agenții imobiliare (Webflow) · Artcllick',
-      description: 'Kensington este un șablon Webflow premium pentru agenții imobiliare: anunțuri CMS cu filtru vânzare/închiriere, pagini de proprietăți, agenți, recenzii și formulare de contact. Disponibil pe Webflow Marketplace.',
+      title: 'Kensington: șablon de site pentru agenții imobiliare',
+      description: 'Șablon Webflow pentru agenții imobiliare: anunțuri cu filtru vânzare/închiriere, pagini de proprietate, agenți, recenzii și formulare.',
       breadcrumb: 'Kensington: șablon imobiliare',
       eyebrow: 'Șablon Webflow · Imobiliare',
       h1: 'Kensington: șablon de site pentru agenții imobiliare, în Webflow',
@@ -246,8 +246,8 @@ const T: Record<Lang, Record<TemplateId, TemplateContent>> = {
     },
     kindcare: {
       slug: 'ro/sabloane/sablon-site-clinica-medicala-kindcare',
-      title: 'Kindcare | Șablon de site pentru clinici și cabinete medicale (Webflow) · Artcllick',
-      description: 'Kindcare este un șablon Webflow modern pentru clinici private și cabinete medicale: specialități, medici, pachete de analize, recenzii, întrebări frecvente și programări online.',
+      title: 'Kindcare: șablon de site pentru clinici și cabinete medicale',
+      description: 'Șablon Webflow pentru clinici și cabinete medicale: specialități, medici, pachete de analize, întrebări frecvente și programări online.',
       breadcrumb: 'Kindcare: șablon clinici',
       eyebrow: 'Șablon Webflow · Medical',
       h1: 'Kindcare: șablon de site pentru clinici și cabinete medicale, în Webflow',
@@ -293,8 +293,8 @@ const T: Record<Lang, Record<TemplateId, TemplateContent>> = {
     },
     ardenstone: {
       slug: 'ro/sabloane/sablon-site-firma-constructii-ardenstone',
-      title: 'Ardenstone | Șablon de site pentru firme de construcții (Webflow) · Artcllick',
-      description: 'Ardenstone este un șablon Webflow premium pentru firme de construcții, constructori de case și firme de renovări: servicii, portofoliu înainte/după, proces, recenzii, blog și cerere de ofertă.',
+      title: 'Ardenstone: șablon de site pentru firme de construcții',
+      description: 'Șablon Webflow pentru firme de construcții și renovări: servicii, proiecte înainte/după, proces, recenzii, blog și cerere de ofertă.',
       breadcrumb: 'Ardenstone: șablon construcții',
       eyebrow: 'Șablon Webflow · Construcții',
       h1: 'Ardenstone: șablon de site pentru firme de construcții și constructori de case, în Webflow',

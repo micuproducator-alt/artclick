@@ -2,16 +2,14 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App'
-import type { Lang } from './types'
-import { templateFromPath } from './i18n/templates'
+import { routeFromPath } from './routes'
 
-const route = templateFromPath(window.location.pathname)
-const lang: Lang = route ? route.lang : window.location.pathname.startsWith('/ro') ? 'ro' : 'en'
+const { lang, route } = routeFromPath(window.location.pathname)
 document.documentElement.lang = lang
 const container = document.getElementById('root')!
 const app = (
   <StrictMode>
-    <App lang={lang} page={route?.id} />
+    <App lang={lang} route={route} />
   </StrictMode>
 )
 

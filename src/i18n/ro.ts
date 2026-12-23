@@ -641,7 +641,7 @@ const ro: I18nData = {
   // ── meta (SEO) ──
   meta: {
     title: "Artcllick | Creare site-uri și aplicații web · Pachete cu preț fix",
-    description: "Artcllick creează site-uri de prezentare, magazine online și aplicații web pentru afaceri din România. Trei pachete cu preț fix, de la 459 €, livrare rapidă, SEO inclus.",
+    description: "Creare site-uri de prezentare, magazine online și aplicații web pentru firme din România. Trei pachete cu preț fix de la 459 €, SEO inclus.",
     og_title: "Artcllick | Site-uri și aplicații web, livrate în câteva zile",
     og_description: "Site-uri de prezentare, magazine online și aplicații web pentru afaceri în creștere. Preț fix de la 459 €, termene clare, cod care îți aparține.",
     og_locale: "ro_RO",

@@ -2,6 +2,9 @@
 import type { Lang } from './types'
 import { t } from './i18n'
 import { template, templatePath, type TemplateId } from './i18n/templates'
+import { service, servicePath, type ServiceId } from './i18n/services'
+import { ARTICLES, article, articlePath, BLOG_INDEX } from './i18n/blog'
+import type { Route } from './routes'
 
 export const SITE = 'https://www.artcllick.ro'
 export const PATHS: Record<Lang, string> = { en: '/', ro: '/ro/' }
@@ -12,8 +15,11 @@ const esc = (s: string) =>
 
 const num = (price: string) => price.replace(/[.,]/g, '')
 
-export function head(lang: Lang, page?: TemplateId): string {
-  if (page) return templateHead(lang, page)
+export function head(lang: Lang, route: Route): string {
+  if (route.kind === 'template') return templateHead(lang, route.id)
+  if (route.kind === 'service') return serviceHead(lang, route.id)
+  if (route.kind === 'blog') return blogHead()
+  if (route.kind === 'article') return articleHead(route.slug)
   const i = t(lang)
   const m = i.meta
   const url = SITE + PATHS[lang]
@@ -216,4 +222,104 @@ function templateHead(lang: Lang, id: TemplateId): string {
     <meta name="twitter:image" content="${img}" />
 
     <script type="application/ld+json">${ld}</script>`
+}
+
+// ---------- shared head builder ----------
+function build(o: {
+  lang: Lang; title: string; description: string; url: string; ogType: string; image: string; imageAlt: string
+  alternates?: { en: string; ro: string }; graph: unknown[]; extra?: string
+}) {
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': o.graph }).replace(/</g, '\\u003c')
+  const alt = o.alternates
+    ? `
+    <link rel="alternate" hreflang="en" href="${SITE}${o.alternates.en}" />
+    <link rel="alternate" hreflang="ro" href="${SITE}${o.alternates.ro}" />
+    <link rel="alternate" hreflang="x-default" href="${SITE}${o.alternates.en}" />`
+    : ''
+  return `
+    <title>${esc(o.title)}</title>
+    <meta name="description" content="${esc(o.description)}" />
+    <meta name="author" content="Artcllick" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="${o.url}" />${alt}
+    <meta property="og:type" content="${o.ogType}" />
+    <meta property="og:locale" content="${t(o.lang).meta.og_locale}" />
+    <meta property="og:url" content="${o.url}" />
+    <meta property="og:site_name" content="Artcllick" />
+    <meta property="og:title" content="${esc(o.title)}" />
+    <meta property="og:description" content="${esc(o.description)}" />
+    <meta property="og:image" content="${o.image}" />
+    <meta property="og:image:alt" content="${esc(o.imageAlt)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${esc(o.title)}" />
+    <meta name="twitter:description" content="${esc(o.description)}" />
+    <meta name="twitter:image" content="${o.image}" />${o.extra ?? ''}
+    <script type="application/ld+json">${ld}</script>`
+}
+
+const crumbs = (url: string, items: { name: string; item: string }[]) => ({
+  '@type': 'BreadcrumbList',
+  '@id': `${url}#breadcrumb`,
+  itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: x.item })),
+})
+const faqLd = (url: string, lang: Lang, items: { q: string; a: string }[]) => ({
+  '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang,
+  mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+})
+
+function serviceHead(lang: Lang, id: ServiceId): string {
+  const s = service(lang, id)
+  const url = SITE + servicePath(lang, id)
+  const price = s.priceFrom.replace(/[^0-9]/g, '')
+  return build({
+    lang, title: s.title, description: s.description, url, ogType: 'website',
+    image: `${SITE}/og-cover.jpg`, imageAlt: s.h1,
+    alternates: { en: servicePath('en', id), ro: servicePath('ro', id) },
+    graph: [
+      { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: s.title, description: s.description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, breadcrumb: { '@id': `${url}#breadcrumb` } },
+      crumbs(url, [{ name: 'Artcllick', item: SITE + PATHS[lang] }, { name: s.breadcrumb, item: url }]),
+      {
+        '@type': 'Service', '@id': `${url}#service`, name: s.h1, serviceType: s.serviceType, description: s.description,
+        provider: { '@id': `${SITE}/#business` }, areaServed: lang === 'ro' ? 'RO' : 'Worldwide',
+        offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', minPrice: price, priceCurrency: 'EUR' }, url },
+      },
+      faqLd(url, lang, s.faq),
+    ],
+  })
+}
+
+function blogHead(): string {
+  const url = SITE + BLOG_INDEX
+  const title = 'Blog Artcllick: ghiduri pentru site, SEO și Google în 2026'
+  const description = 'Ghiduri practice pentru antreprenori: cât costă un site în 2026, cum apari pe Google Maps, WordPress sau Webflow, SEO pentru firme mici și căutarea cu AI.'
+  return build({
+    lang: 'ro', title, description, url, ogType: 'website', image: `${SITE}/og-cover.jpg`, imageAlt: title,
+    graph: [
+      { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, name: title, description, inLanguage: 'ro', isPartOf: { '@id': `${SITE}/#website` } },
+      crumbs(url, [{ name: 'Artcllick', item: SITE + '/ro/' }, { name: 'Blog', item: url }]),
+      { '@type': 'ItemList', itemListElement: ARTICLES.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + articlePath(a.slug), name: a.h1 })) },
+    ],
+  })
+}
+
+function articleHead(slug: string): string {
+  const a = article(slug)!
+  const url = SITE + articlePath(slug)
+  const image = SITE + (a.image ?? '/og-cover.jpg')
+  const graph: unknown[] = [
+    {
+      '@type': 'BlogPosting', '@id': `${url}#article`, mainEntityOfPage: url, headline: a.h1, description: a.description,
+      datePublished: a.published, dateModified: a.modified, inLanguage: 'ro', image,
+      author: { '@type': 'Organization', name: 'Artcllick', url: SITE + '/' }, publisher: { '@id': `${SITE}/#business` },
+      articleSection: a.category, wordCount: undefined,
+    },
+    crumbs(url, [{ name: 'Artcllick', item: SITE + '/ro/' }, { name: 'Blog', item: SITE + BLOG_INDEX }, { name: a.h1, item: url }]),
+  ]
+  if (a.faq?.length) graph.push(faqLd(url, 'ro', a.faq))
+  return build({
+    lang: 'ro', title: a.title, description: a.description, url, ogType: 'article', image, imageAlt: a.h1, graph,
+    extra: `
+    <meta property="article:published_time" content="${a.published}" />
+    <meta property="article:modified_time" content="${a.modified}" />`,
+  })
 }

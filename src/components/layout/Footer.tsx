@@ -1,6 +1,7 @@
 import { useLang } from "../../context/LangContext";
 import { useModal } from "../../context/ModalContext";
 import { TEMPLATE_IDS, template, templatePath } from "../../i18n/templates";
+import { SERVICE_IDS, service, servicePath } from "../../i18n/services";
 
 const LinkedInIcon = () => (
   <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
@@ -63,7 +64,11 @@ export default function Footer() {
     { label: i18n.nav_faq, href: `${home}#faq` },
   ];
   // Crawlable links to the template pages, on every page of the site
-  const templateLinks = TEMPLATE_IDS.map((id) => ({ href: templatePath(lang, id), label: template(lang, id).breadcrumb }));
+  const templateLinks = [
+    ...SERVICE_IDS.map((id) => ({ href: servicePath(lang, id), label: service(lang, id).breadcrumb })),
+    ...TEMPLATE_IDS.map((id) => ({ href: templatePath(lang, id), label: template(lang, id).breadcrumb })),
+    { href: "/blog/", label: lang === "ro" ? "Blog: ghiduri 2026" : "Blog (in Romanian)" },
+  ];
 
   return (
     <footer className="on-dark relative z-10 bg-bg-2 border-t border-[var(--line)]">

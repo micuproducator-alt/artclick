@@ -20,11 +20,22 @@
     {
       "source": "/",
       "has": [
-        { "type": "header", "key": "x-vercel-ip-country", "value": "RO" }
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "RO"
+        }
       ],
       "missing": [
-        { "type": "cookie", "key": "lang" },
-        { "type": "header", "key": "user-agent", "value": "(?i).*(bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|whatsapp).*" }
+        {
+          "type": "cookie",
+          "key": "lang"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|whatsapp).*"
+        }
       ],
       "destination": "/ro/",
       "permanent": false
@@ -35,15 +46,20 @@
       "permanent": true
     },
     {
-      "source": "/blog/:path*",
-      "destination": "/",
+      "source": "/blog",
+      "destination": "/blog/",
       "permanent": true
     }
   ],
   "headers": [
     {
       "source": "/",
-      "headers": [{ "key": "Vary", "value": "X-Vercel-IP-Country, Cookie" }]
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "X-Vercel-IP-Country, Cookie"
+        }
+      ]
     }
   ]
 }

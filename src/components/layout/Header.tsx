@@ -77,7 +77,9 @@ export default function Header() {
     { label: i18n.nav_projects, action: () => { close(); openModal("projects"); } },
     { label: i18n.nav_pricing, href: `${homeHref}#pricing` },
     { label: i18n.nav_process, action: () => { close(); openModal("process"); } },
-    { label: i18n.nav_faq, href: `${homeHref}#faq` },
+    lang === "ro"
+      ? { label: "Blog", href: "/blog/" }
+      : { label: i18n.nav_faq, href: `${homeHref}#faq` },
   ];
 
   const langLink = (cls: string) => (

@@ -6,6 +6,9 @@ import Tag from '../ui/Tag'
 import MagneticBtn from '../ui/MagneticBtn'
 import BrowserFrame from '../ui/BrowserFrame'
 import { template, templateCommon, templatePath, TEMPLATE_IDS, type TemplateId } from '../../i18n/templates'
+import { article, articlePath } from '../../i18n/blog'
+
+const GUIDE: Record<TemplateId, string> = { kindcare: 'site-pentru-clinica-medicala-2026', ardenstone: 'site-firma-constructii-2026', kensington: 'site-agentie-imobiliara-2026' }
 
 const Check = () => (
   <svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="flex-shrink-0 mt-[4px]">
@@ -62,6 +65,11 @@ export default function TemplatePage({ id }: { id: TemplateId }) {
                   {t.demoLabel} <Arrow />
                 </a>
               </div>
+              {lang === 'ro' && (
+                <p className="mt-5 text-[13.5px] text-ink-dim">
+                  Ghid: <a href={articlePath(GUIDE[id])} className="text-mint underline underline-offset-4">{article(GUIDE[id])?.h1}</a>
+                </p>
+              )}
               {t.marketplaceLabel && (
                 <p className="mt-5 inline-flex items-center gap-2 text-[12.5px] text-mint font-mono">
                   <span className="w-1.5 h-1.5 rounded-full bg-signal" /> {t.marketplaceLabel}
