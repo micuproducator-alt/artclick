@@ -275,4 +275,5 @@ export type UiKey =
   | "q_logo" | "q_logo_1" | "q_logo_2" | "q_logo_3"
   | "q_when" | "q_when_1" | "q_when_2" | "q_when_3" | "q_when_4"
   | "q_package" | "q_package_none"
-  | "q_send" | "q_nospam";
+  | "q_send" | "q_nospam"
+  | "reel_label" | "reel_live" | "reel_paused" | "reel_alt" | "reel_pause" | "reel_play" | "reel_caption";

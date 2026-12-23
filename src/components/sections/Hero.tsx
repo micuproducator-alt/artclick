@@ -3,7 +3,7 @@ import { useLang } from '../../context/LangContext'
 import { useModal } from '../../context/ModalContext'
 import { useCounter } from '../../hooks/useCounter'
 import MagneticBtn from '../ui/MagneticBtn'
-import BrowserFrame from '../ui/BrowserFrame'
+import HeroShowreel from '../ui/HeroShowreel'
 
 function ProofItem({ num, unit, label }: { num: string; unit: string; label: string }) {
   const { display, ref } = useCounter(num)
@@ -53,7 +53,6 @@ export default function Hero() {
     transform: vis ? 'none' : 'translateY(14px)',
     transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
   })
-  const [first, second] = i18n.work_cards
 
   return (
     <section className="relative z-10 overflow-hidden pt-[110px] pb-12 md:pt-[140px] md:pb-16">
@@ -95,16 +94,10 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Work showcase */}
-          <button type="button" onClick={() => openModal('projects')} style={fade(0.35)}
-            className="relative block w-full text-left pb-10 sm:pb-14 lg:pb-16 lg:pl-8">
-            <span className="sr-only">{i18n.cta_projects}</span>
-            <BrowserFrame src={first.image!} alt={`${first.h} — screenshot`} url={first.url} eager />
-            <div className="absolute left-0 bottom-0 w-[58%] hidden sm:block">
-              <BrowserFrame src={second.image!} alt={`${second.h} — screenshot`} url={second.url} eager
-                className="shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)]" />
-            </div>
-          </button>
+          {/* Showreel */}
+          <div style={fade(0.35)} className="lg:pl-6">
+            <HeroShowreel />
+          </div>
         </div>
 
         {/* Proof */}

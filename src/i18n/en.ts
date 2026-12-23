@@ -708,6 +708,13 @@ const en: I18nData = {
     q_package_none: "Not sure yet",
     q_send: "Send request →",
     q_nospam: "No spam · Guaranteed reply within 24h",
+    reel_label: "artcllick.ro/showreel-2026",
+    reel_live: "playing",
+    reel_paused: "paused",
+    reel_alt: "Showreel 2026: Kensington, Ardenstone and Kindcare websites built by Artcllick",
+    reel_pause: "Pause the showreel",
+    reel_play: "Play the showreel",
+    reel_caption: "Showreel 2026 · real projects, live today",
   },
 };
 

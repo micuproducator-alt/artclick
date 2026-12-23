@@ -85,6 +85,17 @@ export function head(lang: Lang): string {
       about: { '@id': `${SITE}/#business` },
     },
     {
+      '@type': 'VideoObject',
+      '@id': `${url}#showreel`,
+      name: 'Artcllick Showreel 2026',
+      description: i.ui.reel_alt,
+      thumbnailUrl: `${SITE}/video/showreel-poster.webp`,
+      contentUrl: `${SITE}/video/showreel-720.mp4`,
+      uploadDate: '2026-12-23',
+      duration: 'PT50S',
+      inLanguage: lang,
+    },
+    {
       '@type': 'FAQPage',
       '@id': `${url}#faq`,
       inLanguage: lang,
@@ -100,6 +111,7 @@ export function head(lang: Lang): string {
 
   return `
     <title>${esc(m.title)}</title>
+    <link rel="preload" as="image" href="/video/showreel-poster.webp" fetchpriority="high" />
     <meta name="description" content="${esc(m.description)}" />
     <meta name="author" content="Artcllick" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />

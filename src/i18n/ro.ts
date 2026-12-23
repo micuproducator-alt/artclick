@@ -706,6 +706,13 @@ const ro: I18nData = {
     q_package_none: "Încă nu știu",
     q_send: "Trimite cererea →",
     q_nospam: "Fără spam · Răspuns garantat în 24h",
+    reel_label: "artcllick.ro/showreel-2026",
+    reel_live: "rulează",
+    reel_paused: "pe pauză",
+    reel_alt: "Showreel 2026: site-urile Kensington, Ardenstone și Kindcare create de Artcllick",
+    reel_pause: "Pune showreel-ul pe pauză",
+    reel_play: "Pornește showreel-ul",
+    reel_caption: "Showreel 2026 · proiecte reale, live acum",
   },
 };
 
