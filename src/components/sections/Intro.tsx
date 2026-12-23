@@ -1,6 +1,8 @@
 import { useLang } from '../../context/LangContext'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
-import RevealText from '../ui/RevealText'
+import ScrubText from '../ui/ScrubText'
+import { LoopArrow } from '../ui/Doodles'
+import { useInView } from '../../hooks/useInView'
 
 const s = { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true }
 const PROMISE_ICONS = [
@@ -20,6 +22,7 @@ export default function Intro() {
   const { i18n } = useLang()
   const pr = i18n.problem
   const ref = useScrollReveal<HTMLUListElement>()
+  const doodle = useInView<HTMLDivElement>(0.6)
 
   return (
     <>
@@ -37,14 +40,15 @@ export default function Intro() {
       <section className="section-pad">
         <div className="wrap grid grid-cols-1 md:grid-cols-[1fr_1.1fr] gap-10 md:gap-16 items-start">
           <div>
-            <RevealText text={pr.h2} as="h2"
-              className="font-bricolage font-bold text-[clamp(26px,3.8vw,44px)] leading-[1.08] tracking-[-0.03em]" />
+            <ScrubText text={pr.h2}
+              className="font-bricolage font-bold text-[clamp(28px,4vw,48px)] leading-[1.06] tracking-[-0.035em]" />
             <p className="text-ink-dim mt-5 text-[15px] md:text-[17px] leading-[1.7] max-w-[480px]">{pr.p}</p>
+            <div ref={doodle} className="hidden md:block mt-6 ml-[55%]"><LoopArrow className="w-20 h-[72px] text-ink -rotate-12" /></div>
           </div>
           <ul ref={ref} className="reveal flex flex-col gap-4">
             {pr.items.map((it, i) => (
               <li key={it.h} className="glass-card rounded-2xl p-5 md:p-6 flex gap-4">
-                <span className="w-11 h-11 rounded-xl bg-signal text-on-signal flex items-center justify-center flex-shrink-0">{PAIN_ICONS[i]}</span>
+                <span className="w-11 h-11 rounded-xl bg-[#6ee7a8] text-[#0f1f19] flex items-center justify-center flex-shrink-0">{PAIN_ICONS[i]}</span>
                 <div>
                   <h3 className="font-bricolage font-semibold text-[18px] text-ink leading-[1.25]">{it.h}</h3>
                   <p className="text-[14px] text-ink-dim leading-[1.65] mt-1">{it.p}</p>

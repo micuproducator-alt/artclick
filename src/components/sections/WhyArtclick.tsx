@@ -1,6 +1,7 @@
 import { useLang } from "../../context/LangContext";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import Tag from "../ui/Tag";
+import ScrubText from "../ui/ScrubText";
 
 const NUMS = ["G01", "G02", "G03"];
 
@@ -16,10 +17,8 @@ export default function WhyArtcllick() {
       <div className="wrap">
         <div className="mb-10 md:mb-16">
           <Tag>{i18n.why_tag}</Tag>
-          <h2
-            className="font-bricolage font-bold text-[clamp(20px,4vw,40px)] leading-[1.1] tracking-[-0.03em]"
-            dangerouslySetInnerHTML={{ __html: i18n.why_h2 }}
-          />
+          <ScrubText text={i18n.why_h2}
+            className="font-bricolage font-bold text-[clamp(24px,4vw,44px)] leading-[1.08] tracking-[-0.035em] max-w-[860px]" />
           <p className="text-ink-dim mt-4 text-[14px] md:text-[16px] leading-[1.7] max-w-[560px]">{i18n.why_p}</p>
         </div>
 

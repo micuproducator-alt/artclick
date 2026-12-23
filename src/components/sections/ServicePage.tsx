@@ -30,8 +30,8 @@ export default function ServicePage({ id }: { id: ServiceId }) {
 
   return (
     <>
-      <section className="on-dark bg-bg relative z-10 overflow-hidden pt-[120px] pb-12 md:pt-[150px] md:pb-20">
-        <div aria-hidden="true" className="hero-grid absolute inset-0 pointer-events-none" />
+      <section className="bg-bg relative z-10 overflow-hidden pt-[120px] pb-12 md:pt-[150px] md:pb-20">
+        <div aria-hidden="true" className="sq-grid absolute inset-0 pointer-events-none" />
         <div className="wrap relative grid lg:grid-cols-[1.3fr_0.7fr] gap-10 items-end">
           <div>
             <nav aria-label="Breadcrumb" className="mb-6 text-[12.5px] text-ink-dim">

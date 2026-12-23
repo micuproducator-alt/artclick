@@ -1,4 +1,5 @@
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment } from 'react'
+import { useInView } from '../../hooks/useInView'
 
 interface RevealTextProps {
   text: string
@@ -7,44 +8,15 @@ interface RevealTextProps {
   as?: 'h1' | 'h2' | 'h3' | 'p'
 }
 
+/** Words come into focus one after another (blurred and pale, then sharp) when the heading scrolls in. */
 export default function RevealText({ text, className = '', delay = 0, as: Tag = 'h2' }: RevealTextProps) {
-  const ref = useRef<HTMLElement>(null)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setVisible(true); obs.disconnect() } },
-      { threshold: 0.2 }
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [])
-
-  const words = text.split(/\s+/).filter(Boolean)
-
+  const ref = useInView<HTMLElement>(0.2)
+  const words = text.replace(/<br\/>/g, ' ').split(/\s+/).filter(Boolean)
   return (
-    // @ts-ignore — dynamic tag
-    <Tag ref={ref} className={className} aria-label={text}>
+    // @ts-ignore dynamic tag
+    <Tag ref={ref} className={className}>
       {words.map((word, i) => (
-        // spațiu real între cuvinte (nu doar margin), ca Google să citească textul corect
-        <Fragment key={i}>{i > 0 && ' '}<span
-          className="inline-block overflow-hidden"
-          style={{ verticalAlign: 'bottom' }}
-        >
-          <span
-            style={{
-              display: 'inline-block',
-              transform: visible ? 'translateY(0) rotate(0)' : 'translateY(105%) rotate(2deg)',
-              opacity: visible ? 1 : 0,
-              transition: `transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease`,
-              transitionDelay: `${delay + i * 55}ms`,
-            }}
-          >
-            {word}
-          </span>
-        </span></Fragment>
+        <Fragment key={i}>{i > 0 && ' '}<span className="bw" style={{ ['--i' as string]: i, ['--d' as string]: `${delay}ms` }}>{word}</span></Fragment>
       ))}
     </Tag>
   )

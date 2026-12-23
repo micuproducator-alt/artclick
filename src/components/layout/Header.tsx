@@ -99,7 +99,7 @@ export default function Header() {
   return (
     <>
       <header className="fixed top-3.5 inset-x-0 z-[200] flex justify-center px-2.5 pointer-events-none">
-        <div className={`capsule on-dark pointer-events-auto ${compact ? "is-compact" : ""}`}>
+        <div className={`capsule pointer-events-auto ${compact ? "is-compact" : ""}`}>
           <a href={homeHref} className="capsule-logo">
             <span className="capsule-mark" aria-hidden="true">A</span>
             <span className="capsule-word">Artcllick</span>

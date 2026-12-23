@@ -36,8 +36,8 @@ export default function TemplatePage({ id }: { id: TemplateId }) {
   return (
     <>
       {/* Hero */}
-      <section className="on-dark bg-bg relative z-10 overflow-hidden pt-[110px] pb-10 md:pt-[140px] md:pb-16">
-        <div aria-hidden="true" className="hero-grid absolute inset-0 pointer-events-none" />
+      <section className="bg-bg relative z-10 overflow-hidden pt-[110px] pb-10 md:pt-[140px] md:pb-16">
+        <div aria-hidden="true" className="sq-grid absolute inset-0 pointer-events-none" />
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_60%_50%_at_75%_30%,rgb(var(--c-accent)/0.08),transparent_70%)]" />
         <div className="wrap relative">
           <nav aria-label="Breadcrumb" className="mb-8">

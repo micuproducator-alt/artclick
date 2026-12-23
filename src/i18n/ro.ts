@@ -626,6 +626,13 @@ const ro: I18nData = {
     reel_pause: "Pune showreel-ul pe pauză",
     reel_play: "Pornește showreel-ul",
     reel_caption: "Showreel 2026 · proiecte reale, live acum",
+    hero_badge: "WEBFLOW · REACT · SEO · ARTCLLICK · ",
+    hero_chip: "proiecte live",
+    tools_label: "Lucrăm cu",
+    arc_prev: "Serviciul anterior",
+    arc_next: "Serviciul următor",
+    arc_goto: "Mergi la serviciul",
+    svc_card_cta: "Cere ofertă",
   },
 };
 

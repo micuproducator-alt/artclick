@@ -628,6 +628,13 @@ const en: I18nData = {
     reel_pause: "Pause the showreel",
     reel_play: "Play the showreel",
     reel_caption: "Showreel 2026 · real projects, live today",
+    hero_badge: "WEBFLOW · REACT · SEO · ARTCLLICK · ",
+    hero_chip: "live projects",
+    tools_label: "We build with",
+    arc_prev: "Previous service",
+    arc_next: "Next service",
+    arc_goto: "Go to service",
+    svc_card_cta: "Get a quote",
   },
 };
 

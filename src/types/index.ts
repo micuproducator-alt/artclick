@@ -223,4 +223,5 @@ export type UiKey =
   | "q_package" | "q_package_none"
   | "q_send" | "q_nospam"
   | "menu_label" | "menu_close_short" | "nav_label"
-  | "reel_label" | "reel_live" | "reel_paused" | "reel_alt" | "reel_pause" | "reel_play" | "reel_caption";
+  | "reel_label" | "reel_live" | "reel_paused" | "reel_alt" | "reel_pause" | "reel_play" | "reel_caption"
+  | "hero_badge" | "hero_chip" | "tools_label" | "arc_prev" | "arc_next" | "arc_goto" | "svc_card_cta";

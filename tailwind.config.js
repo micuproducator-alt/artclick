@@ -24,9 +24,9 @@ export default {
         'ink-dim':         'rgb(var(--c-ink-dim) / <alpha-value>)',
         'ink-faint':       'rgb(var(--c-ink-dim) / <alpha-value>)',
         white:             'rgb(var(--c-overlay) / <alpha-value>)',     // used only for translucent lines and fills
-        signal:            '#f5c542',
-        'signal-deep':     '#e0ad1f',
-        'on-signal':       '#17201d',
+        signal:            '#6ee7a8',
+        'signal-deep':     '#4fd492',
+        'on-signal':       '#0f1f19',
         pine:              '#123a31',
         'glass-border':    'var(--glass-border)',
         'glass-border-hi': 'var(--glass-border-hi)',

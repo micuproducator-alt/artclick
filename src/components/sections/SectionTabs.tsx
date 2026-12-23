@@ -51,7 +51,7 @@ export default function SectionTabs() {
             {/* Sliding pill indicator */}
             <span
               ref={indRef}
-              className="absolute bottom-0 h-[2px] bg-signal rounded-full"
+              className="absolute bottom-0 h-[3px] bg-ink rounded-full"
               style={{
                 transition:
                   "left 0.35s cubic-bezier(0.16,1,0.3,1), width 0.35s cubic-bezier(0.16,1,0.3,1)",

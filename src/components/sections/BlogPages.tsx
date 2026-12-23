@@ -45,8 +45,8 @@ export function BlogIndex() {
   const ref = useScrollReveal<HTMLDivElement>()
   return (
     <>
-      <section className="on-dark bg-bg relative z-10 overflow-hidden pt-[120px] pb-14 md:pt-[150px] md:pb-20">
-        <div aria-hidden="true" className="hero-grid absolute inset-0 pointer-events-none" />
+      <section className="bg-bg relative z-10 overflow-hidden pt-[120px] pb-14 md:pt-[150px] md:pb-20">
+        <div aria-hidden="true" className="sq-grid absolute inset-0 pointer-events-none" />
         <div className="wrap relative">
           <nav aria-label="Breadcrumb" className="mb-6 text-[12.5px] text-ink-dim">
             <a href="/ro/" className="hover:text-mint">Artcllick</a> <span aria-hidden="true">/</span> <span className="text-ink">Blog</span>
@@ -93,8 +93,8 @@ export function ArticlePage({ slug }: { slug: string }) {
 
   return (
     <>
-      <section className="on-dark bg-bg relative z-10 overflow-hidden pt-[120px] pb-12 md:pt-[150px] md:pb-16">
-        <div aria-hidden="true" className="hero-grid absolute inset-0 pointer-events-none" />
+      <section className="bg-bg relative z-10 overflow-hidden pt-[120px] pb-12 md:pt-[150px] md:pb-16">
+        <div aria-hidden="true" className="sq-grid absolute inset-0 pointer-events-none" />
         <div className="wrap relative max-w-[860px]">
           <nav aria-label="Breadcrumb" className="mb-6 text-[12.5px] text-ink-dim">
             <a href="/ro/" className="hover:text-mint">Artcllick</a> <span aria-hidden="true">/</span>{' '}
