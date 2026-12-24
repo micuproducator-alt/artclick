@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { KNOWLEDGE } from "./_knowledge";
+import { KNOWLEDGE } from "./_knowledge.js";
 
 // Chat assistant for artcllick.ro.
 // Answers from the site's own texts (api/_knowledge.ts), and when the visitor leaves contact details
