@@ -575,7 +575,6 @@ const ro: I18nData = {
     footer_terms: "Termeni",
     footer_privacy: "Confidențialitate",
     footer_pricing: "Prețuri",
-    float_contact: "Contact",
     close: "Închide",
     form_email: "Email",
     form_sending: "Se trimite...",

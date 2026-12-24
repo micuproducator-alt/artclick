@@ -212,7 +212,7 @@ export type UiKey =
   | "cta_trust_1" | "cta_trust_2" | "cta_trust_3"
   | "proj_next_h" | "proj_next_p" | "proj_next_cta"
   | "footer_track" | "footer_live" | "footer_terms" | "footer_privacy" | "footer_pricing"
-  | "float_contact" | "close"
+  | "close"
   | "form_email" | "form_sending" | "form_error"
   | "q_ok_h" | "q_ok_p1" | "q_ok_p2" | "q_ok_1" | "q_ok_2" | "q_ok_3"
   | "q_tag" | "q_h" | "q_p" | "q_first" | "q_first_ph" | "q_last" | "q_last_ph"

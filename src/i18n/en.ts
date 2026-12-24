@@ -577,7 +577,6 @@ const en: I18nData = {
     footer_terms: "Terms",
     footer_privacy: "Privacy",
     footer_pricing: "Pricing",
-    float_contact: "Contact",
     close: "Close",
     form_email: "Email",
     form_sending: "Sending...",

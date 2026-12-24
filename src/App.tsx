@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { LangProvider } from "./context/LangContext";
 import { ModalProvider, useModal } from "./context/ModalContext";
-import FloatingCTA from "./components/ui/FloatingCTA";
+import ChatWidget from "./components/ui/ChatWidget";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import Hero from "./components/sections/Hero";
@@ -58,7 +58,7 @@ export default function App({ lang, route }: { lang: Lang; route: Route }) {
             <CTA />
           </main>
           <Footer />
-          <FloatingCTA />
+          <ChatWidget />
           {/* contact = simplu, quote = detaliat cu oferta */}
           <ContactModal />
           <QuoteModal />
