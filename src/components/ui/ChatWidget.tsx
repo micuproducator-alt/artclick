@@ -29,12 +29,26 @@ const KEY = 'artcllick-chat'
 const load = (): Msg[] => { try { return JSON.parse(sessionStorage.getItem(KEY) || '[]') } catch { return [] } }
 const save = (m: Msg[]) => { try { sessionStorage.setItem(KEY, JSON.stringify(m.slice(-30))) } catch { /* storage blocked */ } }
 
-// turns plain URLs and site paths in a reply into links
-function Rich({ text }: { text: string }) {
-  const parts = text.split(/(https?:\/\/[^\s)]+|\/(?:ro\/)?[a-z0-9-]+\/[a-z0-9\-/.]*[a-z0-9/])/gi)
-  return <>{parts.map((p, i) => /^(https?:\/\/|\/)/.test(p)
-    ? <a key={i} href={p} target={p.startsWith('http') ? '_blank' : undefined} rel="noopener" className="underline decoration-[#6ee7a8] decoration-2 underline-offset-2 break-all">{p}</a>
-    : <span key={i}>{p.replace(/\*\*(.+?)\*\*/g, '$1')}</span>)}</>
+// Renders a reply: [text](url) links, plain URLs and site paths become links; **bold** is shown as plain text.
+function Rich({ text, onNav }: { text: string; onNav: (href: string) => void }) {
+  const re = /\[([^\]]+)\]\(([^)\s]+)\)|(https?:\/\/[^\s)]+)|((?:^|(?<=\s))\/[a-z0-9\-/.#]*[a-z0-9/])/gi
+  const out: React.ReactNode[] = []
+  let last = 0, m: RegExpExecArray | null, i = 0
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(<span key={i++}>{text.slice(last, m.index).replace(/\*\*(.+?)\*\*/g, '$1')}</span>)
+    const href = m[2] || m[3] || m[4]
+    const label = m[1] || href
+    const ext = /^https?:/.test(href) && !href.includes('artcllick.ro')
+    out.push(
+      <a key={i++} href={href} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined} onClick={() => onNav(href)}
+        className={m[1] ? 'inline-flex items-center gap-1 my-0.5 px-2.5 py-1 rounded-full bg-[#dff6ea] text-ink font-semibold no-underline hover:bg-[#c9f0dc]'
+          : 'underline decoration-[#6ee7a8] decoration-2 underline-offset-2 break-all'}>
+        {label}{m[1] && <span aria-hidden="true">→</span>}
+      </a>)
+    last = m.index + m[0].length
+  }
+  if (last < text.length) out.push(<span key={i++}>{text.slice(last).replace(/\*\*(.+?)\*\*/g, '$1')}</span>)
+  return <>{out}</>
 }
 
 export default function ChatWidget() {
@@ -80,6 +94,11 @@ export default function ChatWidget() {
     } catch {
       setMsgs(m => [...m, { role: 'assistant', content: t.err }])
     } finally { setBusy(false); inputRef.current?.focus() }
+  }
+
+  // a link to a section of the page we're on: close the chat so the section is visible
+  const onNav = (href: string) => {
+    try { const u = new URL(href, location.href); if (u.origin === location.origin && u.pathname === location.pathname) setOpen(false) } catch { /* ignore */ }
   }
 
   const onSubmit = (e: FormEvent) => { e.preventDefault(); send(input) }
@@ -135,7 +154,7 @@ export default function ChatWidget() {
               ))}
             </div>
           )}
-          {msgs.map((m, i) => <Bubble key={i} role={m.role}><Rich text={m.content} /></Bubble>)}
+          {msgs.map((m, i) => <Bubble key={i} role={m.role}>{m.role === 'assistant' ? <Rich text={m.content} onNav={onNav} /> : m.content}</Bubble>)}
           {busy && (
             <div className="self-start px-4 py-3 rounded-[18px] rounded-bl-md bg-card border border-[var(--glass-border)] flex gap-1" role="status" aria-label={t.typing}>
               {[0, 1, 2].map(i => <span key={i} className="w-1.5 h-1.5 rounded-full bg-ink/60 animate-bounce" style={{ animationDelay: `${i * 140}ms` }} />)}

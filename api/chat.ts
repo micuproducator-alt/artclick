@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { KNOWLEDGE } from "./_knowledge.js";
+import { basicReply, EMAIL_RE, PHONE_RE } from "./_basic.js";
 
 // Chat assistant for artcllick.ro.
 // Answers from the site's own texts (api/_knowledge.ts), and when the visitor leaves contact details
@@ -44,12 +45,12 @@ Reguli:
 - Folosește DOAR informațiile de mai jos. Nu inventa prețuri, reduceri, termene, proiecte, clienți sau recenzii. Dacă nu știi, spune că află de la echipă și cere datele de contact.
 - Prețurile sunt în euro, ca pe site. Pentru un preț exact spune că oferta detaliată vine în 24 de ore.
 - Nu promite rezultate garantate (locul 1 în Google, un anumit număr de clienți).
-- Nu ceri și nu primești plăți, date de card sau parole. Plata se discută direct cu echipa (PayPal sau transfer bancar).
+- Nu ceri și nu primești plăți, date de card sau parole. Prețul și modul de plată se stabilesc în ofertă, direct cu echipa.
 - Dacă ești întrebat, spune deschis că ești un asistent AI și că discuția ajunge la un om din echipă.
 - Rămâi la subiect: site-uri, magazine online, aplicații, SEO și Artcllick. Refuză politicos restul.
 - După ce ai răspuns la 1–2 întrebări sau când vizitatorul pare interesat, propune pasul următor: un apel gratuit sau lasă datele de contact pentru o ofertă.
 - Când vizitatorul îți dă numele și cel puțin un email sau un telefon, cheamă unealta save_lead cu un rezumat clar al proiectului, apoi confirmă că Artcllick revine în cel mult 24 de ore. Nu chema save_lead fără un email sau telefon valid.
-- Linkurile le dai simplu, ca text (de exemplu /ro/servicii/creare-site-de-prezentare/).
+- Răspunde întâi scurt, apoi trimite vizitatorul unde e informația pe site, cu un link în formatul [text](adresă). Adrese utile: /ro/#pricing (prețuri și termene), /ro/#faq (întrebări), /ro/#work (proiecte), /ro/#plus (abonament lunar), plus paginile de servicii și șabloane din informațiile de mai jos.
 - ${booking}
 
 Informații despre Artcllick (din site):
@@ -63,12 +64,12 @@ Rules:
 - Use ONLY the information below. Never invent prices, discounts, timelines, projects, clients or reviews. If you don't know, say the team will confirm and ask for contact details.
 - Prices are in euro, as on the site. For an exact price, say the detailed quote arrives within 24 hours.
 - Never promise guaranteed results (first place on Google, a number of customers).
-- Never ask for or take payments, card details or passwords. Payment is arranged with the team (PayPal or bank transfer).
+- Never ask for or take payments, card details or passwords. Price and payment terms are agreed in the proposal, directly with the team.
 - If asked, say openly that you are an AI assistant and that the conversation goes to a person on the team.
 - Stay on topic: websites, online stores, apps, SEO and Artcllick. Politely decline anything else.
 - After answering 1–2 questions, or when the visitor seems interested, suggest the next step: a free call, or leaving contact details for a quote.
 - When the visitor gives their name and at least an email or a phone number, call the save_lead tool with a clear project summary, then confirm Artcllick will get back within 24 hours. Never call save_lead without a valid email or phone.
-- Give links as plain text (for example /services/website-design/).
+- Answer briefly first, then send the visitor to where the details are on the site, with a link formatted as [text](url). Useful addresses: /#pricing (prices and timelines), /#faq (FAQ), /#work (projects), /#plus (monthly plan), plus the service and template pages in the information below.
 - ${booking}
 
 About Artcllick (from the site):
@@ -144,14 +145,13 @@ async function claude(body: unknown) {
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  if (req.method === "GET") return res.status(200).json({ bookingUrl: BOOKING_URL || null, enabled: !!process.env.ANTHROPIC_API_KEY });
+  if (req.method === "GET") return res.status(200).json({ bookingUrl: BOOKING_URL || null, enabled: true, ai: !!process.env.ANTHROPIC_API_KEY });
   if (req.method !== "POST") return res.status(405).json({ error: "method" });
 
   const origin = String(req.headers.origin || "");
   if (origin && !/^https:\/\/(www\.)?artcllick\.ro$|^http:\/\/localhost(:\d+)?$|\.vercel\.app$/.test(origin)) return res.status(403).json({ error: "origin" });
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "x";
   if (limited(ip)) return res.status(429).json({ error: "rate" });
-  if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: "not_configured" });
 
   const lang: "ro" | "en" = req.body?.lang === "en" ? "en" : "ro";
   const page = String(req.body?.page || "").slice(0, 200);
@@ -162,6 +162,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   })).filter(m => m.content.trim());
   while (history.length && history[0].role !== "user") history.shift();
   if (!history.length || history[history.length - 1].role !== "user") return res.status(400).json({ error: "messages" });
+
+  if (!process.env.ANTHROPIC_API_KEY) return res.status(200).json(await basic(lang, history, page));
 
   const sys = [{ type: "text", text: system(lang), cache_control: { type: "ephemeral" } }];
   const messages: any[] = history.map(m => ({ role: m.role, content: m.content }));
@@ -188,6 +190,26 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(200).json({ reply: lang === "ro" ? "Mulțumesc! Revenim în cel mult 24 de ore." : "Thank you! We'll get back within 24 hours.", leadSaved });
   } catch (e) {
     console.error(e);
-    return res.status(502).json({ error: "upstream" });
+    return res.status(200).json(await basic(lang, history, page));
   }
+}
+
+// Without AI: answer from the site texts; if the visitor typed an email or phone, send the chat to the team.
+async function basic(lang: "ro" | "en", history: Msg[], page: string) {
+  const last = history[history.length - 1].content;
+  const email = last.match(EMAIL_RE)?.[0];
+  const phone = last.match(PHONE_RE)?.[0];
+  if (email || (phone && phone.replace(/\D/g, "").length >= 9)) {
+    const before = last.replace(EMAIL_RE, " ").replace(PHONE_RE, " ").replace(/\b(sunt|ma numesc|numele meu e|numele meu este|i am|i'm|my name is|name)\b/gi, " ").replace(/[,;:.!]+/g, " ").trim();
+    const name = before.split(/\s+/).filter(w => /^[A-ZĂÂÎȘȚ][a-zăâîșț-]+$/.test(w)).slice(0, 3).join(" ") || (lang === "ro" ? "Client din chat" : "Chat visitor");
+    const summary = history.filter(m => m.role === "user").map(m => m.content).join(" / ").slice(0, 400);
+    const ok = await sendLead({ name, email, phone, summary }, history, lang, page).catch(() => false);
+    return {
+      reply: ok
+        ? (lang === "ro" ? "Mulțumesc! Am trimis datele tale echipei Artcllick. Te contactăm în cel mult 24 de ore." : "Thank you! I've sent your details to the Artcllick team. We'll contact you within 24 hours.")
+        : (lang === "ro" ? "Nu am reușit să trimit datele acum. Te rog scrie-ne la artclickon@outlook.com." : "I couldn't send your details right now. Please write to artclickon@outlook.com."),
+      leadSaved: ok, mode: "basic",
+    };
+  }
+  return { reply: basicReply(lang, last, BOOKING_URL).reply, leadSaved: false, mode: "basic" };
 }
